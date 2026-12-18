@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Bahaa portfolio</title>
+<meta name="claude:search" content="A bilingual English and Arabic portfolio website for a content creator and AI creative director. Visitors see services, a total views figure, and project galleries with AI product photos and autoplaying video clips for coffee, heritage gifts, prayer beads, burger, architecture and football brands, then contact details. Black ground, large bold grey type and red accents, like a studio showreel site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800;900&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--bg2:#131313;--ink:#ededed;--mute:#9d9d9d;--line:#242424;--red:#e0312b;--grey:#d6d6d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Cairo,Poppins,system-ui,sans-serif}
+html[lang=en] .ar,html[lang=ar] .en{display:none}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800;color:var(--grey)}
+h2{font-size:clamp(36px,6vw,72px);letter-spacing:-.03em}
+html[lang=ar] h2{letter-spacing:0;line-height:1.2}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.sub{color:var(--mute);margin:12px 0 0;font-size:17px;max-width:60ch}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{font-weight:900;font-size:20px;text-decoration:none;color:var(--grey)}
+.logo b{color:var(--red)}
+.links{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+#lang{min-height:44px;min-width:64px;border:1px solid #3a3a3a;background:none;color:var(--ink);border-radius:999px;font:600 15px Cairo,Poppins,sans-serif;cursor:pointer;padding:0 16px}
+#lang:hover,#lang:focus-visible{border-color:var(--red);outline:none}
+@media(max-width:860px){.links{display:none}#lang{margin-inline-start:auto}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:min(90vh,880px);border-bottom:1px solid var(--line)}
+.hero .txt{padding:clamp(40px,6vw,96px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:26px}
+.big{font-size:clamp(64px,11vw,172px);font-weight:900;line-height:.86;letter-spacing:-.045em}
+html[lang=ar] .big{font-size:clamp(56px,9vw,132px);line-height:1.1;letter-spacing:0}
+.big span span{display:block}
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.roles span{border:1px solid #333;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:500}
+.roles span:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:52ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--grey);color:#0b0b0b}
+.btn.o{background:none;color:var(--ink);border:1px solid #444}
+.btn:hover{background:#fff}.btn.o:hover{background:none;border-color:var(--red)}
+.pic{background:#5a0f12;position:relative;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.pic{height:110vw;max-height:620px;order:-1}}
+
+.stats{background:var(--grey);color:#0b0b0b}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.stat b{display:block;font-size:clamp(40px,6vw,76px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.stat span{font-size:15px;font-weight:500}
+@media(max-width:520px){.stats .wrap{gap:12px}.stat b{font-size:clamp(24px,7.5vw,34px)}.stat span{font-size:13px}}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:44px}
+.svc div{background:var(--bg);padding:28px}
+.svc b{display:block;color:var(--red);font-size:14px;margin-bottom:18px}
+.svc h3{font-size:21px;color:var(--ink);margin-bottom:8px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+
+.dash{background:var(--bg2)}
+.dtop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:44px}
+.total{font-size:clamp(72px,12vw,160px);font-weight:900;line-height:.9;color:var(--red);letter-spacing:-.04em}
+.total small{display:block;font-size:17px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:14px}
+.pages{display:grid;gap:18px}
+.pg .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.pg .row b{font-weight:600}
+.pg .bar{height:14px;background:#222;border-radius:99px;overflow:hidden}
+.pg .bar i{display:block;height:100%;background:var(--grey);border-radius:99px}
+.pg:first-child .bar i{background:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:18px;color:var(--ink)}
+.card .k{display:flex;gap:24px;margin:14px 0 18px}
+.card .k b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.card .k span{font-size:13px;color:var(--mute)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:80px}
+.spark i{flex:1;background:#3a3a3a;border-radius:3px 3px 0 0;min-height:3px}
+.spark i.top{background:var(--red)}
+.card a{display:inline-block;margin-top:14px;font-size:14px;color:var(--mute)}
+.fine{color:var(--mute);font-size:13px;margin-top:20px}
+@media(max-width:900px){.dtop{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+
+.proj{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:26px}
+.ph .n{font-weight:900;font-size:clamp(44px,7.5vw,104px);line-height:.9;color:var(--grey);letter-spacing:-.035em}
+html[lang=ar] .ph .n{line-height:1.15;letter-spacing:0}
+.ph .meta{display:flex;flex-wrap:wrap;gap:8px}
+.ph .meta span{font-size:13px;border:1px solid #333;border-radius:999px;padding:5px 12px;color:var(--mute)}
+.ph .meta a{font-size:13px;color:var(--grey);padding:5px 0}
+.one{color:var(--mute);margin:-8px 0 24px;max-width:70ch}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:10px}
+.g>*{border-radius:14px;overflow:hidden;background:#161616;position:relative}
+:where(.g button){all:unset}
+.g button{display:block;cursor:zoom-in}
+.g button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.g img,.g video{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g button:hover img{transform:scale(1.04)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.r2{grid-row:span 2}
+.sq{aspect-ratio:1}.pt{aspect-ratio:4/5}.tall{aspect-ratio:9/16}.ls{aspect-ratio:16/9}
+.white{background:#fff!important}.white img{object-fit:contain;padding:8%}
+.tag{position:absolute;inset-inline-start:10px;top:10px;background:#0b0b0bcc;font-size:12px;padding:3px 10px;border-radius:99px;pointer-events:none}
+@media(max-width:700px){.g>*{grid-column:span 6}.g>.c12,.g>.c8,.g>.c7{grid-column:span 12}.r2{grid-row:auto}}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.reel{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.reel video{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{border:1px dashed #3a3a3a;border-radius:18px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.note p{margin:0;color:var(--mute)}
+
+.contact{background:var(--red);color:#fff}
+.contact h2{color:#fff;font-size:clamp(56px,10vw,150px);font-weight:900;letter-spacing:-.045em}
+html[lang=ar] .contact h2{letter-spacing:0}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.cl a{display:block;background:#0b0b0b;border-radius:18px;padding:22px;text-decoration:none}
+.cl a:hover{background:#000}
+.cl small{display:block;color:#bdbdbd;font-size:14px}
+.cl b{font-size:clamp(16px,1.8vw,20px);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.cl{grid-template-columns:1fr}}
+footer{padding:24px max(5vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--mute);font-size:14px}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1200px)}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{max-height:88vh;border-radius:10px;margin-inline:auto}
+#lbx{position:fixed;top:14px;inset-inline-end:14px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#top">AHMED<b>.</b></a>
+  <div class="links">
+    <a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a>
+    <a href="#results"><span class="en">Results</span><span class="ar">النتايج</span></a>
+    <a href="#work"><span class="en">Work</span><span class="ar">الأعمال</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+  </div>
+  <button id="lang" type="button" aria-label="Switch language"><span class="en">عربي</span><span class="ar">EN</span></button>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="txt">
+    <div class="roles">
+      <span class="en">AI Creative Director</span><span class="ar">مدير إبداعي بالذكاء الاصطناعي</span>
+      <span class="en">Content Creator</span><span class="ar">صانع محتوى</span>
+    </div>
+    <h1 class="big"><span class="en"><span>Ahmed</span><span>Bahaa</span></span><span class="ar"><span>أحمد</span><span>بهاء</span></span></h1>
+    <p class="lead"><span class="en">AI campaigns, brand identities and reels that make brands look bigger than their budget.</span><span class="ar">حملات بالذكاء الاصطناعي، وهويات بصرية، وريلز بتخلي البراند يبان أكبر من ميزانيته.</span></p>
+    <div class="cta">
+      <a class="btn" href="#work"><span class="en">See the work</span><span class="ar">شوف الأعمال</span></a>
+      <a class="btn o" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معايا</span></a>
+    </div>
+  </div>
+  <div class="pic"><img src="img/portrait.jpg" alt="Ahmed Bahaa"></div>
+</header>
+
+<section class="band stats" aria-label="Highlights">
+  <div class="wrap">
+    <div class="stat"><b data-total>397K+</b><span class="en">Views</span><span class="ar">مشاهدة</span></div>
+    <div class="stat"><b>7</b><span class="en">Brands</span><span class="ar">براندات</span></div>
+    <div class="stat"><b>2+</b><span class="en">Years in content</span><span class="ar">سنين في المحتوى</span></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2><span class="en">What I do</span><span class="ar">بعمل إيه</span></h2>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band dash" id="results">
+  <div class="wrap">
+    <h2><span class="en">Results</span><span class="ar">النتايج</span></h2>
+    <div class="total" id="total" style="margin-top:36px"></div>
+  </div>
+</section>
+
+<main class="band" id="work" style="padding-bottom:0">
+  <div class="wrap">
+    <h2><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></h2>
+
+    <article class="proj" id="divan">
+      <div class="ph">
+        <div class="n">Divan</div>
+        <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">AI product shoot</span><span class="ar">تصوير منتج بالـ AI</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
+      </div>
+      <p class="one"><span class="en">A Turkish-inspired coffee brand, from logo to launch ad.</span><span class="ar">براند قهوة بروح تركية، من اللوجو لحد إعلان الإطلاق.</span></p>
+      <div class="g">
+        <div class="c4 r2"><video src="vid/divan-v2.mp4" poster="vid/divan-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4 sq"><img loading="lazy" src="img/divan-11.jpg" alt="Divan gold logo"></button>
+        <button class="c4 sq"><img loading="lazy" src="img/divan-12.jpg" alt="Divan pack on stone"></button>
+        <button class="c4 sq"><img loading="lazy" src="img/divan-7.jpg" alt="Coffee roaster"></button>
+        <button class="c4 sq"><img loading="lazy" src="img/divan-4.jpg" alt="Coffee pouring"></button>
+        <button class="c4 pt"><img loading="lazy" src="img/divan-1.jpg" alt="Barista holding Divan"></button>
+        <div class="c4 pt"><video src="vid/divan-v1.mp4" poster="vid/divan-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4 pt"><img loading="lazy" src="img/divan-5.jpg" alt="Man opening Divan pack"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/divan-8.jpg" alt="Pack on green armchair"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/divan-2.jpg" alt="Pack on velvet stool"></button>
+        <div class="c3 pt"><video src="vid/divan-v3.mp4" poster="vid/divan-v3.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c3 pt"><img loading="lazy" src="img/divan-6.jpg" alt="Pack in coffee beans"></button>
+      </div>
+    </article>
+
+    <article class="proj" id="azaz">
+      <div class="ph">
+        <div class="n"><span class="en">El Azaz</span><span class="ar">الأزاز</span></div>
+        <div class="meta"><span class="en">AI campaign</span><span class="ar">حملة بالـ AI</span><span class="en">Gulf market</span><span class="ar">سوق الخليج</span><span class="en">Content strategy</span><span class="ar">استراتيجية محتوى</span></div>
+      </div>
+      <p class="one"><span class="en">Gulf heritage gifts, told through desert, family and craft.</span><span class="ar">هدايا من التراث الخليجي، بنحكيها من خلال الصحرا والعيلة والحرفة.</span></p>
+      <div class="g">
+        <div class="c12 ls"><video src="vid/azaz-v3.mp4" poster="vid/azaz-v3.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c4 tall"><video src="vid/azaz-v1.mp4" poster="vid/azaz-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c4 tall"><video src="vid/azaz-v2.mp4" poster="vid/azaz-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c4 tall"><video src="vid/azaz-v4.mp4" poster="vid/azaz-v4.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4 sq white"><img loading="lazy" src="img/azaz-1.jpg" alt="Embroidered velvet bag"></button>
+        <button class="c4 sq white"><img loading="lazy" src="img/azaz-2.jpg" alt="Camel bag"></button>
+        <button class="c4 sq white"><img loading="lazy" src="img/azaz-5.jpg" alt="Thermos set"></button>
+      </div>
+    </article>
+
+    <article class="proj" id="bahboury">
+      <div class="ph">
+        <div class="n">Bahboury's</div>
+        <div class="meta"><span class="en">Rebranding</span><span class="ar">ريبراندينج</span><span class="en">Packaging</span><span class="ar">تغليف</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
+      </div>
+      <p class="one"><span class="en">A Madinet Nasr burger spot turned into a full brand.</span><span class="ar">محل برجر في مدينة نصر بقى براند كامل.</span></p>
+      <div class="g">
+        <button class="c5 r2"><img loading="lazy" src="img/bb-1.jpg" alt="Times Square style billboard"></button>
+        <div class="c7 ls"><video src="vid/bb-v1.mp4" poster="vid/bb-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4 sq"><img loading="lazy" src="img/bb-2.jpg" alt="Burger box"></button>
+        <div class="c3 sq"><video src="vid/bb-v2.mp4" poster="vid/bb-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4 pt"><img loading="lazy" src="img/bb-4.jpg" alt="Hand on burger"></button>
+        <button class="c4 pt"><img loading="lazy" src="img/bb-3.jpg" alt="Box and fries"></button>
+        <button class="c4 pt"><img loading="lazy" src="img/bb-7.jpg" alt="Burger on dark"></button>
+        <div class="c12 ls"><video src="vid/bb-v4.mp4" poster="vid/bb-v4.jpg" muted loop playsinline autoplay preload="none"></video></div>
+      </div>
+    </article>
+
+    <article class="proj" id="coffeetalks">
+      <div class="ph">
+        <div class="n">Coffee Talks <span style="font-family:Cairo;letter-spacing:0">حكي القهاوي</span></div>
+        <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">3D design</span><span class="ar">تصميم 3D</span><span class="en">Game cards</span><span class="ar">كروت لعبة</span><a href="https://www.instagram.com/coffee.talks_/" target="_blank" rel="noopener">@coffee.talks_ ↗</a></div>
+      </div>
+      <p class="one"><span class="en">A football storytelling show: identity and a full set of 3D game cards.</span><span class="ar">برنامج حكايات كورة: الهوية ومجموعة كاملة من كروت الـ 3D.</span></p>
+      <div class="g">
+        <button class="c4 sq"><img loading="lazy" src="img/ct-logo.jpg" alt="Coffee Talks logo"></button>
+        <button class="c8"><img loading="lazy" src="img/ct-cover.jpg" alt="Stadium cover"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-1.jpg" alt="Card: stadium"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-2.jpg" alt="Card: shirt"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-3.jpg" alt="Card: gloves"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-5.jpg" alt="Card: whistle"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-6.jpg" alt="Card: tactics"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-7.jpg" alt="Card: scoreboard"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-8.jpg" alt="Card: team bus"></button>
+        <button class="c3 pt"><img loading="lazy" src="img/ct-10.jpg" alt="Card: megaphone"></button>
+      </div>
+    </article>
+
+    <article class="proj" id="tasabih">
+      <div class="ph">
+        <div class="n"><span class="en">Tasabih</span><span class="ar">تسابيح</span></div>
+        <div class="meta"><span class="en">Storyboard</span><span class="ar">ستوري بورد</span><span class="en">AI video</span><span class="ar">فيديو بالـ AI</span></div>
+      </div>
+      <p class="one"><span class="en">Prayer beads left in waiting rooms as ongoing charity, from storyboard to film.</span><span class="ar">مسابح في أماكن الانتظار كصدقة جارية، من الستوري بورد للفيلم.</span></p>
+      <div class="g">
+        <div class="c4 tall"><video src="vid/tas-v1.mp4" poster="vid/tas-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c4 tall"><video src="vid/tas-v2.mp4" poster="vid/tas-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4 tall"><img loading="lazy" src="img/tas-1.jpg" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
+        <button class="c12"><img loading="lazy" src="img/tas-2.jpg" alt="Storyboard"></button>
+      </div>
+    </article>
+
+    <article class="proj" id="hany">
+      <div class="ph">
+        <div class="n">Hany Fouad</div>
+        <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">Reels</span><span class="ar">ريلز</span><span class="en">AI animation</span><span class="ar">أنيميشن بالـ AI</span><a href="https://www.instagram.com/hanyfouadarchitecture/" target="_blank" rel="noopener">@hanyfouadarchitecture ↗</a></div>
+      </div>
+      <p class="one"><span class="en">An architecture studio rebuilt as a personal brand, with 3D renders brought to life.</span><span class="ar">استوديو عمارة اتعمل كبراند شخصي، وتصميماته الـ 3D بقت بتتحرك.</span></p>
+      <div class="g">
+        <div class="c8 ls"><video src="vid/hv-7.mp4" poster="vid/hv-7.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c4"><img loading="lazy" src="img/hi-logo.jpg" alt="Hany Fouad monogram"></button>
+        <div class="c4 tall"><video src="vid/hv-2.mp4" poster="vid/hv-2.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c4 tall"><video src="vid/hv-4.mp4" poster="vid/hv-4.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c4 tall"><video src="vid/hv-5.mp4" poster="vid/hv-5.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c3 sq"><img loading="lazy" src="img/hi-card.jpg" alt="Gold foil business card"></button>
+        <button class="c3 sq"><img loading="lazy" src="img/hi-stitch.jpg" alt="Stitched card detail"></button>
+        <button class="c3 sq"><img loading="lazy" src="img/hi-mono.jpg" alt="Monogram on card"></button>
+        <button class="c3 sq"><img loading="lazy" src="img/hi-brochure.jpg" alt="Tri-fold brochure"></button>
+        <div class="c6 ls"><video src="vid/hv-1.mp4" poster="vid/hv-1.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c6 ls"><video src="vid/hv-3.mp4" poster="vid/hv-3.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c6 ls"><video src="vid/hv-8.mp4" poster="vid/hv-8.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c6 ls"><video src="vid/hv-13.mp4" poster="vid/hv-13.jpg" muted loop playsinline autoplay preload="none"></video></div>
+      </div>
+    </article>
+
+    <article class="proj" id="mahmoud">
+      <div class="ph">
+        <div class="n">Mahmoud Design</div>
+        <div class="meta"><span class="en">Photography</span><span class="ar">تصوير</span><span class="en">Editing</span><span class="ar">مونتاج</span><span class="en">Before &amp; after</span><span class="ar">قبل وبعد</span></div>
+      </div>
+      <div class="note">
+        <p><span class="en">Before-and-after reels for an interior design studio, including one at 95.1K views.</span><span class="ar">ريلز قبل وبعد لاستوديو تصميم داخلي، منها ريل وصل 95.1 ألف مشاهدة.</span></p>
+        <a class="btn o" href="https://www.instagram.com/mahmoudnoureldindesign/reels/" target="_blank" rel="noopener">@mahmoudnoureldindesign ↗</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<section class="band contact" id="contact" style="margin-top:clamp(56px,8vw,112px)">
+  <div class="wrap">
+    <h2><span class="en">Let's work together.</span><span class="ar">يلا نشتغل سوا.</span></h2>
+    <div class="cl">
+      <a href="https://wa.me/201004716602" target="_blank" rel="noopener"><small><span class="en">Phone / WhatsApp</span><span class="ar">موبايل / واتساب</span></small><b dir="ltr">01004716602</b></a>
+      <a href="mailto:ahmeddbahaa111@gmail.com"><small><span class="en">Email</span><span class="ar">الإيميل</span></small><b>ahmeddbahaa111@gmail.com</b></a>
+      <a href="https://www.instagram.com/_ahmedbahaaeldin_/" target="_blank" rel="noopener"><small>Instagram</small><b>@_ahmedbahaaeldin_</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ahmed Bahaa</span>
+  <a href="https://www.instagram.com/slideover_ai/" target="_blank" rel="noopener"><span class="en">AI Creative Director at Slideover</span><span class="ar">مدير إبداعي في Slideover</span> ↗</a>
+</footer>
+
+<dialog id="lb"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
+
+<script>
+{
+const dual = (en, ar) => `<span class="en">${en}</span><span class="ar">${ar}</span>`;
+const services = [
+  ["AI creative direction","إدارة إبداعية بالـ AI","Concept, mood and visual direction for campaigns built with AI.","الفكرة والمود والاتجاه البصري لحملات معمولة بالذكاء الاصطناعي."],
+  ["Brand identity","هوية بصرية","Logo, colours, packaging and the full look of a brand.","لوجو وألوان وتغليف وشكل البراند كله."],
+  ["Reels, shooting & editing","ريلز وتصوير ومونتاج","Filming, before-and-after edits and reels made to be watched.","تصوير ومونتاج قبل وبعد وريلز معمولة عشان تتشاف."],
+  ["Content strategy","استراتيجية محتوى","Content calendar, pillars and plan per market.","كالندر محتوى وأفكار رئيسية وخطة لكل سوق."]
+];
+document.getElementById('svc').innerHTML = services.map(s => `<div><h3>${dual(s[0],s[1])}</h3><p>${dual(s[2],s[3])}</p></div>`).join('');
+
+// Public reel view counts read from each Instagram page, Dec 2026
+const views = [
+  526,322,786,2295,2957,1,74,2065,95100,1369,2000,347,   // mahmoudnoureldindesign
+  2489,1835,1331,326,276,156,810,944,                    // slideover_ai
+  698,415,255,543,441,164,1428,194,256,218,259,551,      // hanyfouadarchitecture
+  2361,2851,1985,825,3687,264000                         // lifeof.bebo_
+];
+const total = views.reduce((x,y) => x+y, 0);
+const shown = Math.floor(total/1000) + 'K+';
+document.getElementById('total').innerHTML = `${shown}<small>${dual('Views','مشاهدة')}</small>`;
+document.querySelectorAll('[data-total]').forEach(e => e.textContent = shown);
+
+const root = document.documentElement;
+const setLang = l => { root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; try { localStorage.setItem('lang', l) } catch (e) {} };
+try { const s = localStorage.getItem('lang'); if (s) setLang(s) } catch (e) {}
+document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+document.querySelectorAll('.g button').forEach(b => b.addEventListener('click', () => {
+  const i = b.querySelector('img'); lbi.src = i.src; lbi.alt = i.alt; lb.showModal();
+}));
+document.getElementById('lbx').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close() });
+
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), {rootMargin: '200px'});
+document.querySelectorAll('.g video').forEach(v => io.observe(v));
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.g video').forEach(v => { v.removeAttribute('autoplay'); io.unobserve(v); v.controls = true });
+}
+</script>
+</body>
+</html>
