@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Bahaa | AI Creative Director &amp; Content Creator – أحمد بهاء</title>
-<meta name="description" content="Ahmed Bahaa (أحمد بهاء) is an AI creative director and content creator in Cairo, Egypt. AI campaigns, brand identity, reels and content strategy for Divan, El Azaz, Bahboury's, Coffee Talks and Hany Fouad Architecture. 397K+ views.">
+<meta name="description" content="Ahmed Bahaa (أحمد بهاء) is an AI creative director and content creator in Cairo, Egypt. AI campaigns, brand identity, reels and content strategy for Divan, El Azaz, Bahboury's, Coffee Talks and Hany Fouad Architecture. 398K+ views.">
 <meta name="author" content="Ahmed Bahaa">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0b0b0b">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ahmed Bahaa">
 <meta property="og:title" content="Ahmed Bahaa | AI Creative Director & Content Creator">
-<meta property="og:description" content="AI campaigns, brand identities and reels that make brands look bigger than their budget. 397K+ views.">
+<meta property="og:description" content="AI campaigns, brand identities and reels that make brands look bigger than their budget. 398K+ views.">
 <meta property="og:url" content="https://ahmed-bahaa-eldin.github.io/">
 <meta property="og:image" content="https://ahmed-bahaa-eldin.github.io/img/og.jpg">
 <meta property="og:locale" content="en_US">
@@ -248,7 +248,7 @@ html[lang=ar] .mq span{letter-spacing:0}
 
 <section class="band stats" aria-label="Highlights">
   <div class="wrap">
-    <div class="stat"><b data-total>397K+</b><span class="en">Views</span><span class="ar">مشاهدة</span></div>
+    <div class="stat"><b data-total>398K+</b><span class="en">Views</span><span class="ar">مشاهدة</span></div>
     <div class="stat"><b>7</b><span class="en">Brands</span><span class="ar">براندات</span></div>
     <div class="stat"><b>2+</b><span class="en">Years in content</span><span class="ar">سنين في المحتوى</span></div>
   </div>
@@ -430,12 +430,13 @@ const services = [
 ];
 document.getElementById('svc').innerHTML = services.map((s,i) => `<div><b>0${i+1}</b><h3>${dual(s[0],s[1])}</h3><p>${dual(s[2],s[3])}</p></div>`).join('');
 
-// Public reel view counts read from each Instagram page, Dec 2026
+// Public reel view counts read from each Instagram page, 19 Dec 2026.
+// Reels that have scrolled off the public grid keep their last counted views.
 const views = [
-  526,322,786,2295,2957,1,74,2065,95100,1369,2000,347,   // mahmoudnoureldindesign
-  2489,1835,1331,326,276,156,810,944,                    // slideover_ai
-  698,415,255,543,441,164,1428,194,256,218,259,551,      // hanyfouadarchitecture
-  2361,2851,1985,825,3687,264000                         // lifeof.bebo_
+  883,556,337,796,2306,2958,1,74,2073,95200,1370,2005,347, // mahmoudnoureldindesign
+  330,2515,1856,1342,330,281,162,814,946,                // slideover_ai
+  283,701,418,256,545,441,164,1428,194,256,218,259,551,  // hanyfouadarchitecture
+  2368,2858,1986,828,3687,264000                         // lifeof.bebo_
 ];
 const total = views.reduce((x,y) => x+y, 0);
 const shown = Math.floor(total/1000) + 'K+';
