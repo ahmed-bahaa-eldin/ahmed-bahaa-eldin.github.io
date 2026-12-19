@@ -27,7 +27,9 @@
 <meta name="claude:search" content="A bilingual English and Arabic portfolio website for a content creator and AI creative director. Visitors see services, a total views figure, and project galleries with AI product photos and autoplaying video clips for coffee, heritage gifts, prayer beads, burger, architecture and football brands, then contact details. Black ground, large bold grey type and red accents, like a studio showreel site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800;900&family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portrait.webp" imagesrcset="img/portrait.webp 747w" imagesizes="(max-width:860px) 100vw, 45vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Cairo:wght@400;600;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Cairo:wght@400;600;900&display=swap"></noscript>
 <style>
 :root{color-scheme:dark;--bg:#0b0b0b;--bg2:#131313;--ink:#ededed;--mute:#9d9d9d;--line:#242424;--red:#e0312b;--grey:#d6d6d6}
 *{box-sizing:border-box;min-width:0}
@@ -189,6 +191,8 @@ html[lang=ar] .mq span{letter-spacing:0}
 .js .rv{opacity:0;filter:blur(14px);transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),filter .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*80ms)}
 .js .g>.rv{transform:translateY(40px) scale(.92)}
 .js .rv.in{opacity:1;filter:none;transform:none}
+@media(max-width:760px){.js .rv{filter:none}}
+.g>*,.rail .track>*{contain:paint}
 .vbtn{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:#0b0b0bb3;color:#fff;font-size:12px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}
 .vbtn:hover,.vbtn:focus-visible{opacity:1;outline:2px solid var(--red)}
 .g.rail{display:block}
@@ -235,7 +239,7 @@ html[lang=ar] .mq span{letter-spacing:0}
       <a class="btn o" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معايا</span></a>
     </div>
   </div>
-  <div class="pic"><img src="img/portrait.jpg" alt="Ahmed Bahaa"></div>
+  <div class="pic"><img src="img/portrait.webp" srcset="img/portrait.webp 747w" sizes="(max-width:860px) 100vw, 45vw" alt="Ahmed Bahaa" fetchpriority="high" decoding="async" width="747" height="948"></div>
   <a class="badge" href="#services" aria-label="Scroll to services">
     <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circ" textLength="230" lengthAdjust="spacing">AI CREATIVE DIRECTOR ✦ CONTENT CREATOR ✦ </textPath></text></svg>
     <span aria-hidden="true">↓</span>
@@ -277,18 +281,18 @@ html[lang=ar] .mq span{letter-spacing:0}
       </div>
       <p class="one"><span class="en">A Turkish-inspired coffee brand, from logo to launch ad.</span><span class="ar">براند قهوة بروح تركية، من اللوجو لحد إعلان الإطلاق.</span></p>
       <div class="g">
-        <div class="c4 r2"><video src="vid/divan-v2.mp4" poster="vid/divan-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4 sq"><img loading="lazy" src="img/divan-11.jpg" alt="Divan gold logo"></button>
-        <button class="c4 sq"><img loading="lazy" src="img/divan-12.jpg" alt="Divan pack on stone"></button>
-        <button class="c4 sq"><img loading="lazy" src="img/divan-7.jpg" alt="Coffee roaster"></button>
-        <button class="c4 sq"><img loading="lazy" src="img/divan-4.jpg" alt="Coffee pouring"></button>
-        <button class="c4 pt"><img loading="lazy" src="img/divan-1.jpg" alt="Barista holding Divan"></button>
-        <div class="c4 pt"><video src="vid/divan-v1.mp4" poster="vid/divan-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4 pt"><img loading="lazy" src="img/divan-5.jpg" alt="Man opening Divan pack"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/divan-8.jpg" alt="Pack on green armchair"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/divan-2.jpg" alt="Pack on velvet stool"></button>
-        <div class="c3 pt"><video src="vid/divan-v3.mp4" poster="vid/divan-v3.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c3 pt"><img loading="lazy" src="img/divan-6.jpg" alt="Pack in coffee beans"></button>
+        <div class="c4 r2"><video data-poster="vid/divan-v2.webp" muted loop playsinline preload="none"><source src="vid/divan-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v2.mp4" type="video/mp4"></video></div>
+        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-11.webp" srcset="img/divan-11-s.webp 720w, img/divan-11.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan gold logo"></button>
+        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-12.webp" srcset="img/divan-12-s.webp 720w, img/divan-12.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan pack on stone"></button>
+        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-7.webp" srcset="img/divan-7-s.webp 720w, img/divan-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee roaster"></button>
+        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-4.webp" srcset="img/divan-4-s.webp 720w, img/divan-4.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee pouring"></button>
+        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-1.webp" srcset="img/divan-1-s.webp 720w, img/divan-1.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Barista holding Divan"></button>
+        <div class="c4 pt"><video data-poster="vid/divan-v1.webp" muted loop playsinline preload="none"><source src="vid/divan-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v1.mp4" type="video/mp4"></video></div>
+        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-5.webp" srcset="img/divan-5.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Man opening Divan pack"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-8.webp" srcset="img/divan-8-s.webp 720w, img/divan-8.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on green armchair"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-2.webp" srcset="img/divan-2-s.webp 720w, img/divan-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on velvet stool"></button>
+        <div class="c3 pt"><video data-poster="vid/divan-v3.webp" muted loop playsinline preload="none"><source src="vid/divan-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v3.mp4" type="video/mp4"></video></div>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-6.webp" srcset="img/divan-6-s.webp 720w, img/divan-6.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack in coffee beans"></button>
       </div>
     </article>
 
@@ -299,13 +303,13 @@ html[lang=ar] .mq span{letter-spacing:0}
       </div>
       <p class="one"><span class="en">Gulf heritage gifts, told through desert, family and craft.</span><span class="ar">هدايا من التراث الخليجي، بنحكيها من خلال الصحرا والعيلة والحرفة.</span></p>
       <div class="g">
-        <div class="c12 ls"><video src="vid/azaz-v3.mp4" poster="vid/azaz-v3.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c4 tall"><video src="vid/azaz-v1.mp4" poster="vid/azaz-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c4 tall"><video src="vid/azaz-v2.mp4" poster="vid/azaz-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c4 tall"><video src="vid/azaz-v4.mp4" poster="vid/azaz-v4.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4 sq white"><img loading="lazy" src="img/azaz-1.jpg" alt="Embroidered velvet bag"></button>
-        <button class="c4 sq white"><img loading="lazy" src="img/azaz-2.jpg" alt="Camel bag"></button>
-        <button class="c4 sq white"><img loading="lazy" src="img/azaz-5.jpg" alt="Thermos set"></button>
+        <div class="c12 ls"><video data-poster="vid/azaz-v3.webp" muted loop playsinline preload="none"><source src="vid/azaz-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v3.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall"><video data-poster="vid/azaz-v1.webp" muted loop playsinline preload="none"><source src="vid/azaz-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v1.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall"><video data-poster="vid/azaz-v2.webp" muted loop playsinline preload="none"><source src="vid/azaz-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v2.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall"><video data-poster="vid/azaz-v4.webp" muted loop playsinline preload="none"><source src="vid/azaz-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v4.mp4" type="video/mp4"></video></div>
+        <button class="c4 sq white"><img loading="lazy" decoding="async" src="img/azaz-1.webp" srcset="img/azaz-1-s.webp 720w, img/azaz-1.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Embroidered velvet bag"></button>
+        <button class="c4 sq white"><img loading="lazy" decoding="async" src="img/azaz-2.webp" srcset="img/azaz-2-s.webp 720w, img/azaz-2.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Camel bag"></button>
+        <button class="c4 sq white"><img loading="lazy" decoding="async" src="img/azaz-5.webp" srcset="img/azaz-5.webp 480w" sizes="(max-width:700px) 50vw, 410px" alt="Thermos set"></button>
       </div>
     </article>
 
@@ -316,14 +320,14 @@ html[lang=ar] .mq span{letter-spacing:0}
       </div>
       <p class="one"><span class="en">A Madinet Nasr burger spot turned into a full brand.</span><span class="ar">محل برجر في مدينة نصر بقى براند كامل.</span></p>
       <div class="g">
-        <button class="c5 r2"><img loading="lazy" src="img/bb-1.jpg" alt="Times Square style billboard"></button>
-        <div class="c7 ls"><video src="vid/bb-v1.mp4" poster="vid/bb-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4 sq"><img loading="lazy" src="img/bb-2.jpg" alt="Burger box"></button>
-        <div class="c3 sq"><video src="vid/bb-v2.mp4" poster="vid/bb-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4 pt"><img loading="lazy" src="img/bb-4.jpg" alt="Hand on burger"></button>
-        <button class="c4 pt"><img loading="lazy" src="img/bb-3.jpg" alt="Box and fries"></button>
-        <button class="c4 pt"><img loading="lazy" src="img/bb-7.jpg" alt="Burger on dark"></button>
-        <div class="c12 ls"><video src="vid/bb-v4.mp4" poster="vid/bb-v4.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <button class="c5 r2"><img loading="lazy" decoding="async" src="img/bb-1.webp" srcset="img/bb-1-s.webp 720w, img/bb-1.webp 1046w" sizes="(max-width:700px) 50vw, 620px" alt="Times Square style billboard"></button>
+        <div class="c7 ls"><video data-poster="vid/bb-v1.webp" muted loop playsinline preload="none"><source src="vid/bb-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v1.mp4" type="video/mp4"></video></div>
+        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/bb-2.webp" srcset="img/bb-2-s.webp 720w, img/bb-2.webp 1400w" sizes="(max-width:700px) 50vw, 410px" alt="Burger box"></button>
+        <div class="c3 sq"><video data-poster="vid/bb-v2.webp" muted loop playsinline preload="none"><source src="vid/bb-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v2.mp4" type="video/mp4"></video></div>
+        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-4.webp" srcset="img/bb-4.webp 302w" sizes="(max-width:700px) 50vw, 410px" alt="Hand on burger"></button>
+        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-3.webp" srcset="img/bb-3.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Box and fries"></button>
+        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-7.webp" srcset="img/bb-7-s.webp 720w, img/bb-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Burger on dark"></button>
+        <div class="c12 ls"><video data-poster="vid/bb-v4.webp" muted loop playsinline preload="none"><source src="vid/bb-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v4.mp4" type="video/mp4"></video></div>
       </div>
     </article>
 
@@ -334,16 +338,16 @@ html[lang=ar] .mq span{letter-spacing:0}
       </div>
       <p class="one"><span class="en">A football storytelling show: identity and a full set of 3D game cards.</span><span class="ar">برنامج حكايات كورة: الهوية ومجموعة كاملة من كروت الـ 3D.</span></p>
       <div class="g rail" id="ctrail"><div class="track">
-        <button class="c4 sq"><img loading="lazy" src="img/ct-logo.jpg" alt="Coffee Talks logo"></button>
-        <button class="c8"><img loading="lazy" src="img/ct-cover.jpg" alt="Stadium cover"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-1.jpg" alt="Card: stadium"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-2.jpg" alt="Card: shirt"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-3.jpg" alt="Card: gloves"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-5.jpg" alt="Card: whistle"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-6.jpg" alt="Card: tactics"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-7.jpg" alt="Card: scoreboard"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-8.jpg" alt="Card: team bus"></button>
-        <button class="c3 pt"><img loading="lazy" src="img/ct-10.jpg" alt="Card: megaphone"></button>
+        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/ct-logo.webp" srcset="img/ct-logo-s.webp 720w, img/ct-logo.webp 1400w" sizes="(max-width:760px) 300px, 560px" alt="Coffee Talks logo"></button>
+        <button class="c8"><img loading="lazy" decoding="async" src="img/ct-cover.webp" srcset="img/ct-cover-s.webp 720w, img/ct-cover.webp 1400w" sizes="(max-width:760px) 300px, 560px" alt="Stadium cover"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-1.webp" srcset="img/ct-1-s.webp 720w, img/ct-1.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: stadium"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-2.webp" srcset="img/ct-2-s.webp 720w, img/ct-2.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: shirt"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-3.webp" srcset="img/ct-3-s.webp 720w, img/ct-3.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: gloves"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-5.webp" srcset="img/ct-5-s.webp 720w, img/ct-5.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: whistle"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-6.webp" srcset="img/ct-6-s.webp 720w, img/ct-6.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: tactics"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-7.webp" srcset="img/ct-7-s.webp 720w, img/ct-7.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: scoreboard"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-8.webp" srcset="img/ct-8-s.webp 720w, img/ct-8.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: team bus"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-10.webp" srcset="img/ct-10-s.webp 720w, img/ct-10.webp 1046w" sizes="(max-width:760px) 300px, 560px" alt="Card: megaphone"></button>
       </div></div>
     </article>
 
@@ -354,10 +358,10 @@ html[lang=ar] .mq span{letter-spacing:0}
       </div>
       <p class="one"><span class="en">Prayer beads left in waiting rooms as ongoing charity, from storyboard to film.</span><span class="ar">مسابح في أماكن الانتظار كصدقة جارية، من الستوري بورد للفيلم.</span></p>
       <div class="g">
-        <div class="c4 tall"><video src="vid/tas-v1.mp4" poster="vid/tas-v1.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c4 tall"><video src="vid/tas-v2.mp4" poster="vid/tas-v2.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4 tall"><img loading="lazy" src="img/tas-1.jpg" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
-        <button class="c12"><img loading="lazy" src="img/tas-2.jpg" alt="Storyboard"></button>
+        <div class="c4 tall"><video data-poster="vid/tas-v1.webp" muted loop playsinline preload="none"><source src="vid/tas-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v1.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall"><video data-poster="vid/tas-v2.webp" muted loop playsinline preload="none"><source src="vid/tas-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v2.mp4" type="video/mp4"></video></div>
+        <button class="c4 tall"><img loading="lazy" decoding="async" src="img/tas-1.webp" srcset="img/tas-1.webp 678w" sizes="(max-width:700px) 50vw, 410px" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
+        <button class="c12"><img loading="lazy" decoding="async" src="img/tas-2.webp" srcset="img/tas-2-s.webp 720w, img/tas-2.webp 915w" sizes="(max-width:700px) 100vw, 1240px" alt="Storyboard"></button>
       </div>
     </article>
 
@@ -368,19 +372,19 @@ html[lang=ar] .mq span{letter-spacing:0}
       </div>
       <p class="one"><span class="en">An architecture studio rebuilt as a personal brand, with 3D renders brought to life.</span><span class="ar">استوديو عمارة اتعمل كبراند شخصي، وتصميماته الـ 3D بقت بتتحرك.</span></p>
       <div class="g">
-        <div class="c8 ls"><video src="vid/hv-7.mp4" poster="vid/hv-7.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c4"><img loading="lazy" src="img/hi-logo.jpg" alt="Hany Fouad monogram"></button>
-        <div class="c4 tall"><video src="vid/hv-2.mp4" poster="vid/hv-2.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c4 tall"><video src="vid/hv-4.mp4" poster="vid/hv-4.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c4 tall"><video src="vid/hv-5.mp4" poster="vid/hv-5.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <button class="c3 sq"><img loading="lazy" src="img/hi-card.jpg" alt="Gold foil business card"></button>
-        <button class="c3 sq"><img loading="lazy" src="img/hi-stitch.jpg" alt="Stitched card detail"></button>
-        <button class="c3 sq"><img loading="lazy" src="img/hi-mono.jpg" alt="Monogram on card"></button>
-        <button class="c3 sq"><img loading="lazy" src="img/hi-brochure.jpg" alt="Tri-fold brochure"></button>
-        <div class="c6 ls"><video src="vid/hv-1.mp4" poster="vid/hv-1.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c6 ls"><video src="vid/hv-3.mp4" poster="vid/hv-3.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c6 ls"><video src="vid/hv-8.mp4" poster="vid/hv-8.jpg" muted loop playsinline autoplay preload="none"></video></div>
-        <div class="c6 ls"><video src="vid/hv-13.mp4" poster="vid/hv-13.jpg" muted loop playsinline autoplay preload="none"></video></div>
+        <div class="c8 ls"><video data-poster="vid/hv-7.webp" muted loop playsinline preload="none"><source src="vid/hv-7.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-7.mp4" type="video/mp4"></video></div>
+        <button class="c4"><img loading="lazy" decoding="async" src="img/hi-logo.webp" srcset="img/hi-logo-s.webp 720w, img/hi-logo.webp 1008w" sizes="(max-width:700px) 50vw, 410px" alt="Hany Fouad monogram"></button>
+        <div class="c4 tall"><video data-poster="vid/hv-2.webp" muted loop playsinline preload="none"><source src="vid/hv-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-2.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall"><video data-poster="vid/hv-4.webp" muted loop playsinline preload="none"><source src="vid/hv-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-4.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall"><video data-poster="vid/hv-5.webp" muted loop playsinline preload="none"><source src="vid/hv-5.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-5.mp4" type="video/mp4"></video></div>
+        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-card.webp" srcset="img/hi-card-s.webp 720w, img/hi-card.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Gold foil business card"></button>
+        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-stitch.webp" srcset="img/hi-stitch-s.webp 720w, img/hi-stitch.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Stitched card detail"></button>
+        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-mono.webp" srcset="img/hi-mono-s.webp 720w, img/hi-mono.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Monogram on card"></button>
+        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-brochure.webp" srcset="img/hi-brochure-s.webp 720w, img/hi-brochure.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Tri-fold brochure"></button>
+        <div class="c6 ls"><video data-poster="vid/hv-1.webp" muted loop playsinline preload="none"><source src="vid/hv-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-1.mp4" type="video/mp4"></video></div>
+        <div class="c6 ls"><video data-poster="vid/hv-3.webp" muted loop playsinline preload="none"><source src="vid/hv-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-3.mp4" type="video/mp4"></video></div>
+        <div class="c6 ls"><video data-poster="vid/hv-8.webp" muted loop playsinline preload="none"><source src="vid/hv-8.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-8.mp4" type="video/mp4"></video></div>
+        <div class="c6 ls"><video data-poster="vid/hv-13.webp" muted loop playsinline preload="none"><source src="vid/hv-13.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-13.mp4" type="video/mp4"></video></div>
       </div>
     </article>
 
@@ -452,6 +456,9 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close() });
 
 const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; if (!v.dataset.hold) v.play().catch(() => {}) } else v.pause() }), {rootMargin: '200px'});
 document.querySelectorAll('.g video').forEach(v => io.observe(v));
+// posters load only as you get close (one screen ahead)
+const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; v.poster = v.dataset.poster; pio.unobserve(v) } }), {rootMargin: '100% 0px'});
+document.querySelectorAll('video[data-poster]').forEach(v => pio.observe(v));
 // ---- motion layer ----
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 root.classList.add('js');
@@ -507,6 +514,7 @@ const setupRail = () => {
 };
 const tickRail = () => {
   if (!railOn) return;
+  const rb = rail.getBoundingClientRect(); if (rb.bottom < -innerHeight || rb.top > innerHeight * 2) return;
   const dist = Math.max(track.scrollWidth - rail.clientWidth, 0), range = rail.offsetHeight - innerHeight * .9;
   const p = Math.min(Math.max(-rail.getBoundingClientRect().top / Math.max(range, 1), 0), 1);
   track.style.transform = `translateX(${(root.dir === 'rtl' ? 1 : -1) * p * dist}px)`;
