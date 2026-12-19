@@ -151,10 +151,66 @@ dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1200px)}
 dialog::backdrop{background:rgba(0,0,0,.92)}
 dialog img{max-height:88vh;border-radius:10px;margin-inline:auto}
 #lbx{position:fixed;top:14px;inset-inline-end:14px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+
+/* ---- motion layer ---- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 50vh at 85% 15%,#e0312b14,transparent 70%),radial-gradient(50vw 50vh at 10% 90%,#e0312b0f,transparent 70%)}
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:40;pointer-events:none}
+html[dir=rtl] #prog{transform-origin:100% 50%}
+.hero{position:relative}
+.big .ch{display:inline-block;transition:color .9s ease}
+.big .ch.hot{color:var(--red);transition:color .08s}
+.js .big .ch{opacity:0;transform:translateY(60%) rotate(6deg);filter:blur(10px);animation:chIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*45ms + .15s)}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}
+.js .pic img{animation:picIn 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes picIn{from{scale:1.15;filter:blur(8px) brightness(.6)}}
+.badge{position:absolute;z-index:5;width:clamp(96px,9vw,128px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-decoration:none;bottom:clamp(24px,5vw,64px);inset-inline-start:calc(55% + 24px);box-shadow:0 10px 40px #e0312b55;transition:transform .3s}
+.badge:hover{transform:scale(1.08)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.badge text{font:700 7.6px Poppins,sans-serif;fill:#fff}
+.badge span{font-size:26px;line-height:1;animation:bob 1.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(max-width:860px){.badge{inset-inline-start:auto;inset-inline-end:16px;bottom:auto;top:calc(min(110vw,620px) - 64px)}}
+.marquee{overflow:hidden;padding:clamp(20px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.mq{display:flex;width:max-content;animation:mq 32s linear infinite}
+html[dir=rtl] .mq{animation-name:mqr}
+.mq span{font-weight:900;font-size:clamp(36px,5.5vw,76px);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px #5a5a5a;white-space:nowrap;padding-inline:.35em;transition:color .3s}
+html[lang=ar] .mq span{letter-spacing:0}
+.mq:hover span{color:#2a2a2a}
+.mq i{font-style:normal;color:var(--red);font-size:clamp(22px,3vw,40px);align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{to{transform:translateX(50%)}}
+.proj{counter-increment:proj}
+.ph .n::before{content:"0" counter(proj) " /";display:block;font:600 14px Poppins,sans-serif;letter-spacing:.05em;color:var(--red);margin-bottom:12px}
+.svc div{transition:background .3s}
+.svc div:hover{background:#151515}
+.svc b{transition:transform .3s}
+.svc div:hover b{transform:translateX(6px)}
+.js .rv{opacity:0;filter:blur(14px);transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),filter .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*80ms)}
+.js .g>.rv{transform:translateY(40px) scale(.92)}
+.js .rv.in{opacity:1;filter:none;transform:none}
+.vbtn{position:absolute;top:10px;inset-inline-end:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:#0b0b0bb3;color:#fff;font-size:12px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px);opacity:.75;transition:opacity .2s}
+.vbtn:hover,.vbtn:focus-visible{opacity:1;outline:2px solid var(--red)}
+.g.rail{display:block}
+.rail .track{display:flex;gap:14px;align-items:center;perspective:1400px;will-change:transform}
+.rail .track>*{flex:0 0 auto;height:clamp(260px,34vw,420px);border-radius:14px;overflow:hidden;background:#161616;position:relative}
+.rail .track>.c8{aspect-ratio:16/10}.rail .track>.sq{aspect-ratio:1}.rail .track>.pt{aspect-ratio:4/5}
+.g.rail>.track,.g.rail>.stick{background:none;border-radius:0;overflow:visible}
+.rail.pin{height:var(--rail-h)}
+.g.rail.pin>.stick{position:sticky;top:calc(50vh - clamp(130px,17vw,210px));overflow:hidden;padding-block:10px}
+@media(max-width:760px){.g.rail>.track{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-bottom:8px}.rail .track>*{scroll-snap-align:center;height:300px}}
+#cur{position:fixed;top:0;left:0;z-index:60;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font:600 13px Poppins,sans-serif;transition:width .25s,height .25s,margin .25s,opacity .3s;opacity:0}
+#cur.on{opacity:1}
+#cur b{opacity:0;transition:opacity .2s;font-weight:600}
+#cur.view{width:76px;height:76px;margin:-38px 0 0 -38px}
+#cur.view b{opacity:1}
+@media(hover:none),(pointer:coarse){#cur{display:none}}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .big .ch,.js .pic img{opacity:1!important;filter:none!important;transform:none!important;animation:none!important}.mq,.badge svg,.badge span{animation:none}#cur{display:none}}
 </style>
 </head>
 <body>
 
+<div id="prog"></div><div id="cur" aria-hidden="true"><b>View</b></div>
 <nav><div class="in">
   <a class="logo" href="#top">AHMED<b>.</b></a>
   <div class="links">
@@ -180,6 +236,10 @@ dialog img{max-height:88vh;border-radius:10px;margin-inline:auto}
     </div>
   </div>
   <div class="pic"><img src="img/portrait.jpg" alt="Ahmed Bahaa"></div>
+  <a class="badge" href="#services" aria-label="Scroll to services">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circ" textLength="230" lengthAdjust="spacing">AI CREATIVE DIRECTOR ✦ CONTENT CREATOR ✦ </textPath></text></svg>
+    <span aria-hidden="true">↓</span>
+  </a>
 </header>
 
 <section class="band stats" aria-label="Highlights">
@@ -189,6 +249,8 @@ dialog img{max-height:88vh;border-radius:10px;margin-inline:auto}
     <div class="stat"><b>2+</b><span class="en">Years in content</span><span class="ar">سنين في المحتوى</span></div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="mq"></div></div>
 
 <section class="band" id="services">
   <div class="wrap">
@@ -271,7 +333,7 @@ dialog img{max-height:88vh;border-radius:10px;margin-inline:auto}
         <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">3D design</span><span class="ar">تصميم 3D</span><span class="en">Game cards</span><span class="ar">كروت لعبة</span><a href="https://www.instagram.com/coffee.talks_/" target="_blank" rel="noopener">@coffee.talks_ ↗</a></div>
       </div>
       <p class="one"><span class="en">A football storytelling show: identity and a full set of 3D game cards.</span><span class="ar">برنامج حكايات كورة: الهوية ومجموعة كاملة من كروت الـ 3D.</span></p>
-      <div class="g">
+      <div class="g rail" id="ctrail"><div class="track">
         <button class="c4 sq"><img loading="lazy" src="img/ct-logo.jpg" alt="Coffee Talks logo"></button>
         <button class="c8"><img loading="lazy" src="img/ct-cover.jpg" alt="Stadium cover"></button>
         <button class="c3 pt"><img loading="lazy" src="img/ct-1.jpg" alt="Card: stadium"></button>
@@ -282,7 +344,7 @@ dialog img{max-height:88vh;border-radius:10px;margin-inline:auto}
         <button class="c3 pt"><img loading="lazy" src="img/ct-7.jpg" alt="Card: scoreboard"></button>
         <button class="c3 pt"><img loading="lazy" src="img/ct-8.jpg" alt="Card: team bus"></button>
         <button class="c3 pt"><img loading="lazy" src="img/ct-10.jpg" alt="Card: megaphone"></button>
-      </div>
+      </div></div>
     </article>
 
     <article class="proj" id="tasabih">
@@ -362,7 +424,7 @@ const services = [
   ["Reels, shooting & editing","ريلز وتصوير ومونتاج","Filming, before-and-after edits and reels made to be watched.","تصوير ومونتاج قبل وبعد وريلز معمولة عشان تتشاف."],
   ["Content strategy","استراتيجية محتوى","Content calendar, pillars and plan per market.","كالندر محتوى وأفكار رئيسية وخطة لكل سوق."]
 ];
-document.getElementById('svc').innerHTML = services.map(s => `<div><h3>${dual(s[0],s[1])}</h3><p>${dual(s[2],s[3])}</p></div>`).join('');
+document.getElementById('svc').innerHTML = services.map((s,i) => `<div><b>0${i+1}</b><h3>${dual(s[0],s[1])}</h3><p>${dual(s[2],s[3])}</p></div>`).join('');
 
 // Public reel view counts read from each Instagram page, Dec 2026
 const views = [
@@ -388,8 +450,102 @@ document.querySelectorAll('.g button').forEach(b => b.addEventListener('click', 
 document.getElementById('lbx').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close() });
 
-const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}) } else v.pause() }), {rootMargin: '200px'});
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; if (!v.dataset.hold) v.play().catch(() => {}) } else v.pause() }), {rootMargin: '200px'});
 document.querySelectorAll('.g video').forEach(v => io.observe(v));
+// ---- motion layer ----
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add('js');
+
+// hero name: split English letters (Arabic stays joined)
+document.querySelectorAll('.big .en > span').forEach((w, wi) => {
+  w.innerHTML = [...w.textContent].map((c, i) => `<span class="ch" style="--i:${wi * 5 + i}">${c}</span>`).join('');
+});
+
+// services marquee
+const mq = document.querySelector('.mq');
+const mqRow = services.map(s => `<span>${dual(s[0], s[1])}</span><i>✦</i>`).join('');
+mq.innerHTML = mqRow + mqRow;
+
+// blur-in reveal on scroll
+document.querySelectorAll('h2, .ph, .one, .svc > div, .g:not(.rail) > *, .stat, .note, .cl a, .total, .rail').forEach(el => {
+  el.classList.add('rv');
+  el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el) % 6, 5));
+});
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target) } }), {rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : rio.observe(el));
+
+// count-up numbers
+const countUp = el => {
+  const node = el.firstChild, m = node.nodeValue.match(/^(\d+)(.*)$/); if (!m) return;
+  const end = +m[1], suf = m[2]; let t0;
+  const step = t => { if (t0 === undefined) t0 = t; const p = Math.min((t - t0) / 1600, 1);
+    node.nodeValue = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target) } }), {threshold: .5});
+if (!reduce) document.querySelectorAll('.stat b, #total').forEach(el => cio.observe(el));
+
+// play / pause button on each video
+document.querySelectorAll('.g video').forEach(v => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'vbtn';
+  const sync = () => { b.textContent = v.paused ? '▶' : '❚❚'; b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+  b.addEventListener('click', () => { if (v.paused) { delete v.dataset.hold; v.play().catch(() => {}) } else { v.dataset.hold = '1'; v.pause() } });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+  v.parentElement.appendChild(b);
+});
+
+// Coffee Talks: pinned horizontal rail with 3D tilt on wide screens
+const rail = document.getElementById('ctrail'), track = rail.querySelector('.track');
+const wide = matchMedia('(min-width: 761px)');
+let railOn = false;
+const setupRail = () => {
+  const want = wide.matches && !reduce;
+  if (want && !railOn) { const st = document.createElement('div'); st.className = 'stick'; rail.insertBefore(st, track); st.appendChild(track); rail.classList.add('pin'); railOn = true; }
+  if (!want && railOn) { rail.appendChild(track); rail.querySelector('.stick').remove(); rail.classList.remove('pin'); track.style.transform = ''; [...track.children].forEach(c => c.style.transform = ''); railOn = false; }
+  if (railOn) rail.style.setProperty('--rail-h', (Math.max(track.scrollWidth - rail.clientWidth, 0) + innerHeight * .9) + 'px');
+};
+const tickRail = () => {
+  if (!railOn) return;
+  const dist = Math.max(track.scrollWidth - rail.clientWidth, 0), range = rail.offsetHeight - innerHeight * .9;
+  const p = Math.min(Math.max(-rail.getBoundingClientRect().top / Math.max(range, 1), 0), 1);
+  track.style.transform = `translateX(${(root.dir === 'rtl' ? 1 : -1) * p * dist}px)`;
+  const cx = innerWidth / 2;
+  [...track.children].forEach(c => { const b = c.getBoundingClientRect(), k = Math.max(-1, Math.min(1, (b.left + b.width / 2 - cx) / cx));
+    c.style.transform = `rotateY(${-k * 22}deg) scale(${1 - Math.abs(k) * .08})`; });
+};
+
+// scroll progress bar + portrait parallax
+const prog = document.getElementById('prog'), pimg = document.querySelector('.pic img');
+let ticking = false;
+const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+  if (!reduce && scrollY < innerHeight * 1.5) pimg.style.transform = `translateY(${scrollY * .18}px)`;
+  tickRail(); ticking = false; }); };
+const relayout = () => { setupRail(); onScroll(); };
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', relayout);
+addEventListener('load', relayout);
+document.getElementById('lang').addEventListener('click', relayout);
+track.querySelectorAll('img').forEach(i => i.addEventListener('load', relayout));
+relayout();
+
+// red cursor dot that becomes "View" over images, and lights up the name
+if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cur = document.getElementById('cur'), chars = [...document.querySelectorAll('.big .ch')];
+  let x = 0, y = 0, fx = 0, fy = 0;
+  addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY; cur.classList.add('on');
+    cur.classList.toggle('view', !!e.target.closest('.g button'));
+    if (scrollY < innerHeight) chars.forEach(c => { const b = c.getBoundingClientRect();
+      if (Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2)) < 70) { c.classList.add('hot'); clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('hot'), 300) } });
+  });
+  document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+  const loop = () => { fx += (x - fx) * .2; fy += (y - fy) * .2; cur.style.transform = `translate(${fx}px,${fy}px)`; requestAnimationFrame(loop) };
+  loop();
+}
+
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.g video').forEach(v => { v.removeAttribute('autoplay'); io.unobserve(v); v.controls = true });
 }
 </script>
