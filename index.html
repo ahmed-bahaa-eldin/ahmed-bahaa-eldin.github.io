@@ -264,6 +264,27 @@ html[lang=ar] .step h3{letter-spacing:0}
 .step:hover{background:linear-gradient(90deg,rgba(224,49,43,.07),transparent 70%)}
 .step:hover h3{transform:translateX(8px)}html[dir=rtl] .step:hover h3{transform:translateX(-8px)}
 @media(max-width:760px){.step{grid-template-columns:auto 1fr;gap:6px 18px}.step .no{grid-row:span 2;font-size:64px}.step p{font-size:15px}}
+/* Egypt map with arrows landing on Cairo */
+.loc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.egwrap{position:relative;padding:clamp(14px,2.5vw,30px);border-radius:26px;overflow:hidden}
+.egm{width:100%;height:auto;display:block;overflow:visible}
+.egm .eg-line{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,.1,.2,1)}
+.egm .nile{fill:none;stroke:rgba(255,255,255,.2);stroke-width:1.4;stroke-linejoin:round}
+.egm .arw{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:5 9;opacity:0;transition:opacity .6s;transition-delay:calc(var(--k)*.25s + 1.4s)}
+.egm .src{fill:rgba(255,255,255,.6);opacity:0;transition:opacity .6s;transition-delay:calc(var(--k)*.25s + 1.4s)}
+.egwrap.in .eg-line{stroke-dashoffset:0}
+.egwrap.in .arw{opacity:1;animation:flow 1.1s linear infinite}
+.egwrap.in .src{opacity:1}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.egm .drop path{fill:none;stroke:#e0312b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.egm .drop{opacity:0;transition:opacity .6s 2.6s}
+.egwrap.in .drop{opacity:1}
+.egm .drop path{animation:bob 1.6s ease-in-out infinite}
+.pinlab{position:absolute;transform:translate(-100%,-50%);padding:8px 12px;border-radius:12px;background:rgba(11,11,11,.8);border:1px solid rgba(255,255,255,.18);white-space:nowrap;line-height:1.3;text-align:right;opacity:0;transition:opacity .6s 2.8s}
+.egwrap.in .pinlab{opacity:1}
+.pinlab b{display:block;font-size:clamp(12px,1.3vw,15px);color:#fff}.pinlab small{font-size:clamp(10px,1vw,12px);color:var(--mute)}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.egwrap .eg-line{stroke-dashoffset:0}.egwrap .arw,.egwrap .src,.egwrap .drop,.egwrap .pinlab{opacity:1}}
 /* water background */
 #water{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s}
 #water.on{opacity:1}
@@ -298,13 +319,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <a href="#process"><span class="en">Process</span><span class="ar">طريقتي</span></a>
     <a href="#results"><span class="en">Results</span><span class="ar">النتايج</span></a>
     <a href="#work"><span class="en">Work</span><span class="ar">الأعمال</span></a>
+    <a href="#location"><span class="en">Location</span><span class="ar">مكاني</span></a>
     <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
   </div>
   <button id="lang" type="button" aria-label="Switch language"><span class="en">عربي</span><span class="ar">EN</span></button>
   <a class="btn nbtn" href="#contact"><i></i><span class="en">Let's talk</span><span class="ar">يلا نتكلم</span></a>
   <button class="burg" id="burg" type="button" aria-label="Menu"><i></i></button>
 </div></nav>
-<div class="sheet" id="sheet"><a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a><a href="#process"><span class="en">Process</span><span class="ar">طريقتي</span></a><a href="#results"><span class="en">Results</span><span class="ar">النتايج</span></a><a href="#work"><span class="en">Work</span><span class="ar">الأعمال</span></a><a href="#contact"><span class="en">Let's talk</span><span class="ar">يلا نتكلم</span></a></div>
+<div class="sheet" id="sheet"><a href="#services"><span class="en">Services</span><span class="ar">الخدمات</span></a><a href="#process"><span class="en">Process</span><span class="ar">طريقتي</span></a><a href="#results"><span class="en">Results</span><span class="ar">النتايج</span></a><a href="#work"><span class="en">Work</span><span class="ar">الأعمال</span></a><a href="#location"><span class="en">Location</span><span class="ar">مكاني</span></a><a href="#contact"><span class="en">Let's talk</span><span class="ar">يلا نتكلم</span></a></div>
 
 <header class="hero" id="top">
   <div class="txt">
@@ -498,6 +520,32 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   </div>
 </main>
 
+<section class="band" id="location">
+  <div class="wrap loc">
+    <div class="loc-t">
+      <h2><span class="en">From <em>Cairo.</em></span><span class="ar">من <em>القاهرة.</em></span></h2>
+      <p class="sub"><span class="en">Based in Cairo, Egypt.</span><span class="ar">من مصر، من القاهرة.</span></p>
+      <a class="btn o" href="https://wa.me/201004716602" target="_blank" rel="noopener" style="margin-top:26px"><span class="en">Let's talk</span><span class="ar">يلا نتكلم</span></a>
+    </div>
+    <div class="egwrap gl" id="egwrap">
+      <svg class="egm" viewBox="0 0 690 630" role="img" aria-label="Map of Egypt pointing to Cairo">
+        <defs>
+          <clipPath id="egc"><path d="M35.4 25.8L86.3 27L147.2 39L198.6 57L238.7 70.2L273.5 60L289.5 48L316.3 33L343 27L391.2 28.8L417.9 43.8L460.8 51L498.2 52.2L520.7 40.8L538.3 90L557 150L546.4 186L533 231L522.3 256.2L498.2 228L479.5 204L450 156L432.9 121.8L423.3 144L436.7 174L455.4 216L484.8 258L499.8 285L506.2 315L524.9 354L541 384L557 415.8L575.8 450L589.1 483L597.2 516L626.6 558L664 600L369.8 600L27.4 600L27.4 165L11.3 114L24.7 66Z"/></clipPath>
+          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,.14)"/></pattern>
+          <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e0312b"/></marker>
+        </defs>
+        <path d="M35.4 25.8L86.3 27L147.2 39L198.6 57L238.7 70.2L273.5 60L289.5 48L316.3 33L343 27L391.2 28.8L417.9 43.8L460.8 51L498.2 52.2L520.7 40.8L538.3 90L557 150L546.4 186L533 231L522.3 256.2L498.2 228L479.5 204L450 156L432.9 121.8L423.3 144L436.7 174L455.4 216L484.8 258L499.8 285L506.2 315L524.9 354L541 384L557 415.8L575.8 450L589.1 483L597.2 516L626.6 558L664 600L369.8 600L27.4 600L27.4 165L11.3 114L24.7 66Z" fill="#141414"/>
+        <g clip-path="url(#egc)"><rect width="690" height="630" fill="url(#dots)"/><path class="nile" d="M369.8 594L396.5 564L434 522L450 474.6L449 426L436.1 378.6L440.4 350.4L415.3 357L385.8 327L358 289.2L335 234L353.8 175.8L360.7 117M360.7 117L343 84L316.3 33M360.7 117L369.8 72L391.2 28.8"/></g>
+        <path class="eg-line" pathLength="1" d="M35.4 25.8L86.3 27L147.2 39L198.6 57L238.7 70.2L273.5 60L289.5 48L316.3 33L343 27L391.2 28.8L417.9 43.8L460.8 51L498.2 52.2L520.7 40.8L538.3 90L557 150L546.4 186L533 231L522.3 256.2L498.2 228L479.5 204L450 156L432.9 121.8L423.3 144L436.7 174L455.4 216L484.8 258L499.8 285L506.2 315L524.9 354L541 384L557 415.8L575.8 450L589.1 483L597.2 516L626.6 558L664 600L369.8 600L27.4 600L27.4 165L11.3 114L24.7 66Z"/>
+        <g class="arws"><path class="arw" style="--k:0" marker-end="url(#ah)" d="M450 480Q327.6 325.8 365.0 132.5"/><circle class="src" style="--k:0" cx="450" cy="480" r="3.5"/><path class="arw" style="--k:1" marker-end="url(#ah)" d="M102.3 300Q265.5 270.1 348.1 126.2"/><circle class="src" style="--k:1" cx="102.3" cy="300" r="3.5"/><path class="arw" style="--k:2" marker-end="url(#ah)" d="M541 396Q516.8 223.7 369.9 130.4"/><circle class="src" style="--k:2" cx="541" cy="396" r="3.5"/><path class="arw" style="--k:3" marker-end="url(#ah)" d="M209.3 66Q288.9 55.5 346.0 111.9"/><circle class="src" style="--k:3" cx="209.3" cy="66" r="3.5"/><path class="arw" style="--k:4" marker-end="url(#ah)" d="M514.3 138Q441.1 162.3 377.1 119.2"/><circle class="src" style="--k:4" cx="514.3" cy="138" r="3.5"/></g>
+        <circle cx="361.2" cy="117" r="6" fill="#fff"/>
+        <g class="drop" transform="translate(361.2 97)"><path d="M0 -46V-4M-11 -15L0 -2L11 -15" /></g>
+      </svg>
+      <div class="pinlab" style="left:45.40%;top:11.27%"><b><span class="en">Cairo</span><span class="ar">القاهرة</span></b><small><span class="en">Egypt</span><span class="ar">مصر</span></small></div>
+    </div>
+  </div>
+</section>
+
 <section class="band contact" id="contact" style="margin-top:clamp(56px,8vw,112px)">
   <div class="wrap">
     <h2><span class="en">Let's work <em>together.</em></span><span class="ar">يلا نشتغل <em>سوا.</em></span></h2>
@@ -588,6 +636,7 @@ document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') :
 // each step lights up once it passes the middle of the screen, and dims again if you scroll back above it
 const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), {rootMargin: '0px 0px -45% 0px'});
 document.querySelectorAll('.step').forEach(s => sio.observe(s));
+{ const eg = document.getElementById('egwrap'); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { eg.classList.add('in'); o.disconnect() } }), {threshold: .3}).observe(eg); }
 
 // count-up numbers
 const countUp = el => {
