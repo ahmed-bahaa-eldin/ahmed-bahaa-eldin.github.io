@@ -128,6 +128,50 @@ html[lang=ar] .ph .n{line-height:1.15;letter-spacing:0}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 .r2{grid-row:span 2}
 .ct-cov{aspect-ratio:2/1}
+/* Coffee Talks: about, talking stage, editing map */
+.ctabout{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.lede{font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:#e9e9e9;margin:0}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+.facts b{min-width:84px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#E0AD5E}html[lang=ar] .facts b{font:700 14px Cairo,sans-serif;letter-spacing:0}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:radial-gradient(60% 40% at 50% 100%,rgba(126,34,50,.28),transparent 70%),radial-gradient(80% 70% at 50% 30%,#fbf1e2,#F1E2CD 70%);border-radius:6px;padding:clamp(86px,9vw,110px) clamp(12px,5vw,72px) 0;overflow:hidden;color:#7E2232}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:52px;height:28px;border-radius:50%;background:rgba(126,34,50,.16);z-index:0}
+.host{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.poses{position:relative;width:100%;height:clamp(250px,32vw,430px)}
+.poses img{position:absolute;left:0;right:0;bottom:0;margin:0 auto;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;opacity:0;transform-origin:bottom}
+.poses img.on{opacity:1;transform:none}
+.host.talk .poses img.on{animation:bob .5s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.hname{width:100%;text-align:center;padding:14px 0 18px;font-weight:800;font-size:clamp(17px,1.8vw,24px);color:#7E2232;border-top:2px solid #7E2232}
+.bub{position:absolute;top:clamp(18px,2.4vw,28px);left:50%;z-index:3;max-width:min(86%,440px);padding:12px 18px;background:#fff;color:#2b1418;border:2px solid #7E2232;border-radius:18px;font-weight:700;font-size:clamp(14px,1.4vw,17px);line-height:1.45;box-shadow:4px 4px 0 #7E2232;transform:translateX(-50%) scale(.6);opacity:0;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .2s;white-space:nowrap}
+html[lang=ar] .bub{font-family:Cairo,sans-serif}
+.bub.on{opacity:1;transform:translateX(-50%) scale(1)}
+.bub::after{content:"";position:absolute;bottom:-12px;width:18px;height:18px;background:#fff;border:solid #7E2232;border-width:0 2px 2px 0;transform:rotate(45deg) skew(8deg,8deg)}
+.bub.s1::after{left:22%}.bub.s2::after{right:22%}
+.emap{background:#120c0d;border:1px solid var(--line);border-radius:6px;padding:clamp(14px,3vw,30px)}
+.emap svg{direction:ltr;display:block;width:100%;height:auto;overflow:visible}.emap .mob{display:none}
+.road{fill:none;stroke:rgba(224,173,94,.22);stroke-width:14;stroke-linecap:round}
+.road2{fill:none;stroke:#E0AD5E;stroke-width:2;stroke-dasharray:6 9;animation:flow 1.1s linear infinite;animation-play-state:paused}
+.stop circle{fill:#1b1213;stroke:#7E2232;stroke-width:3}
+.stop{animation:hit 12s linear infinite;animation-play-state:paused}
+.stop .num{font:600 11px var(--mono);fill:#E0AD5E;text-anchor:middle}
+.stop .t1{font:700 17px Poppins,sans-serif;fill:#fff;text-anchor:middle}.stop .t2{font:400 13px Poppins,sans-serif;fill:#9a9a9a;text-anchor:middle}
+html[lang=ar] .stop .t1{font:700 18px Cairo,sans-serif}html[lang=ar] .stop .t2{font:400 14px Cairo,sans-serif}
+.stop .l{text-anchor:start}
+.cup{fill:#E0AD5E;stroke:#fff;stroke-width:3;offset-rotate:0deg;animation:ride 12s linear infinite;animation-play-state:paused}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.emap.vis .road2,.emap.vis .stop,.emap.vis .cup{animation-play-state:running}
+.stop{animation-name:lit}@keyframes lit{0%,9%{filter:drop-shadow(0 0 8px #E0AD5E)}12%,100%{filter:none}}
+.stop circle{transition:fill .2s}
+/* film slate on every scene */
+.slate{width:min(250px,100%);margin-bottom:22px;font-family:var(--mono);direction:ltr}
+.clap{display:block;height:16px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(135deg,#f2f2f2 0 14px,#111 14px 28px);transform-origin:2px 100%;transform:rotate(-22deg);transition:transform .22s cubic-bezier(.6,0,.9,.4) .35s}
+.scene.in .clap{transform:none}
+.sb{display:grid;grid-template-columns:1fr .8fr;border:1px solid #3a3a3a;border-top:0;background:#111;border-radius:0 0 3px 3px}
+.sb span{padding:6px 10px;font-size:15px;color:#fff;border-top:1px solid #3a3a3a}.sb span:nth-child(2){border-left:1px solid #3a3a3a}.sb span:last-child{grid-column:1/-1;font-size:12px;color:var(--red);letter-spacing:.08em}
+.sb small{display:block;font-size:9px;letter-spacing:.14em;color:#777}.sb em{font-style:normal;color:#777;font-size:12px;margin-left:4px}
+@media(max-width:860px){.ctabout{grid-template-columns:1fr}.emap .dsk{display:none}.emap .mob{display:block;max-width:420px}.bub{white-space:normal;width:max-content}}
 /* cinematic scenes: each project opens like a clip in an editing viewer */
 .scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
 .scene.flip .st{order:2}
@@ -149,14 +193,6 @@ html[lang=ar] .ph .n{line-height:1.15;letter-spacing:0}
 #hud{position:fixed;z-index:25;bottom:22px;inset-inline-start:22px;padding:9px 14px;background:#0b0b0b;border:1px solid var(--line);border-radius:4px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--mute);direction:ltr;opacity:0;transform:translateY(10px);transition:.35s;pointer-events:none;font-variant-numeric:tabular-nums}
 #hud.on{opacity:1;transform:none}#hud b{color:var(--red);font-weight:500}#hud #hudn{color:#fff}
 @media(max-width:860px){.scene,.scene:has(.viewer.v){grid-template-columns:1fr}.scene.flip .st{order:0}.viewer.v{width:min(78%,calc(70vh*9/16))}#hud{display:none}}
-.stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:radial-gradient(70% 60% at 50% 100%,rgba(224,49,43,.35),transparent 70%),#111;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,48px) clamp(12px,4vw,48px) 0;overflow:hidden}
-.host{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.poses{position:relative;width:100%;height:clamp(260px,34vw,460px)}
-.poses img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .18s,transform .35s cubic-bezier(.3,1.6,.5,1)}
-.poses img.on{opacity:1;transform:none}
-.host:hover .poses img.on{transform:translateY(-6px)}
-.hname{display:flex;gap:10px;align-items:baseline;padding:12px 0 16px;border-top:1px solid rgba(255,255,255,.12);width:100%;justify-content:center}
-.hname b{font-size:clamp(18px,2vw,26px);color:#fff}.hname small{font:500 12px var(--mono);color:var(--mute)}
 @media(max-width:700px){.g>.m12{grid-column:span 12}.g>.m4{grid-column:span 4}}
 .badge{contain:paint}
 .subh{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:34px 0 14px}html[lang=ar] .subh{font:600 15px Cairo,sans-serif;letter-spacing:0}@media(max-width:700px){.ct-cov{aspect-ratio:16/10}}
@@ -414,7 +450,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <article class="proj" id="divan">
       <div class="scene">
         <div class="st">
-        <div class="chap"><span>SC 01</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>01<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>DIVAN</span></div></div>
         <div class="ph">
           <div class="n">Divan</div>
           <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">AI product shoot</span><span class="ar">تصوير منتج بالـ AI</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
@@ -440,7 +476,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <article class="proj" id="azaz">
       <div class="scene flip">
         <div class="st">
-        <div class="chap"><span>SC 02</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>02<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>EL AZAZ</span></div></div>
         <div class="ph">
           <div class="n"><span class="en">El Azaz</span><span class="ar">الأزاز</span></div>
           <div class="meta"><span class="en">AI campaign</span><span class="ar">حملة بالـ AI</span><span class="en">Gulf market</span><span class="ar">سوق الخليج</span><span class="en">Content strategy</span><span class="ar">استراتيجية محتوى</span></div>
@@ -462,7 +498,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <article class="proj" id="bahboury">
       <div class="scene">
         <div class="st">
-        <div class="chap"><span>SC 03</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>03<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>BAHBOURY'S</span></div></div>
         <div class="ph">
           <div class="n">Bahboury's</div>
           <div class="meta"><span class="en">Rebranding</span><span class="ar">ريبراندينج</span><span class="en">Packaging</span><span class="ar">تغليف</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
@@ -485,7 +521,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <article class="proj" id="coffeetalks">
       <div class="scene flip">
         <div class="st">
-        <div class="chap"><span>SC 04</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>04<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>COFFEE TALKS</span></div></div>
         <div class="ph">
           <div class="n"><span class="en">Coffee Talks</span><span class="ar">حكي القهاوي</span></div>
           <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">3D design</span><span class="ar">تصميم 3D</span><span class="en">Game cards</span><span class="ar">كروت لعبة</span><a href="https://www.instagram.com/coffee.talks_/" target="_blank" rel="noopener">@coffee.talks_ ↗</a></div>
@@ -500,23 +536,39 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-5.webp" srcset="img/ct-5-s.webp 720w, img/ct-5.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: whistle"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-7.webp" srcset="img/ct-7-s.webp 720w, img/ct-7.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: scoreboard"></button>
       </div>
+      <h3 class="subh"><span class="en">About the show</span><span class="ar">عن البرنامج</span></h3>
+      <div class="ctabout">
+        <p class="lede"><span class="en">Coffee Talks is a football storytelling show, told the way friends tell it over coffee at the ahwa. Bahaa and Youssef bring back the matches and moments everyone remembers, in Egyptian Arabic, with 2D characters, real match clips and miniature 3D cards.</span><span class="ar">حكي القهاوي برنامج حكايات كورة، بنحكيه زي ما الصحاب بيحكوا على القهوة. بهاء ويوسف بيرجّعوا الماتشات واللحظات اللي الكل فاكرها، بالعامية المصرية، بكاركترز 2D ومقاطع من الماتشات وكروت 3D صغيرة.</span></p>
+        <ul class="facts">
+          <li><b><span class="en">Captions</span><span class="ar">الكلام</span></b><span class="en">Word by word, key words in maroon</span><span class="ar">بيظهر كلمة كلمة، والمهمة بالعنابي</span></li>
+          <li><b><span class="en">Frames</span><span class="ar">الكادرات</span></b><span class="en">4 layouts that keep switching</span><span class="ar">4 كادرات بتتبادل طول الحلقة</span></li>
+          <li><b><span class="en">Palette</span><span class="ar">الألوان</span></b><i class="sw" style="background:#7E2232"></i><i class="sw" style="background:#E0AD5E"></i><i class="sw" style="background:#F1E2CD"></i></li>
+          <li><b><span class="en">Built</span><span class="ar">اتعمل</span></b><span class="en">In code, with Remotion</span><span class="ar">بالكود، على Remotion</span></li>
+        </ul>
+      </div>
       <h3 class="subh"><span class="en">Characters</span><span class="ar">الكاركترز</span></h3>
       <div class="stage" id="stage">
+        <div class="bub" id="bub" aria-live="off"><span id="bubt"></span></div>
         <div class="host" data-host="1">
-          <div class="poses"><img src="img/h1-wave.webp" alt="Bahaa wave" loading="lazy" decoding="async" class="on"><img src="img/h1-coffee.webp" alt="Bahaa coffee" loading="lazy" decoding="async"><img src="img/h1-celebrate.webp" alt="Bahaa celebrate" loading="lazy" decoding="async"><img src="img/h1-shocked.webp" alt="Bahaa shocked" loading="lazy" decoding="async"><img src="img/h1-shrug.webp" alt="Bahaa shrug" loading="lazy" decoding="async"></div>
-          <div class="hname"><b><span class="en">Bahaa</span><span class="ar">بهاء</span></b><small>Host 01</small></div>
+          <div class="poses"><img src="img/h1-wave.webp" data-p="wave" alt="Bahaa wave" loading="lazy" decoding="async" class="on"><img src="img/h1-coffee.webp" data-p="coffee" alt="Bahaa coffee" loading="lazy" decoding="async"><img src="img/h1-celebrate.webp" data-p="celebrate" alt="Bahaa celebrate" loading="lazy" decoding="async"><img src="img/h1-shocked.webp" data-p="shocked" alt="Bahaa shocked" loading="lazy" decoding="async"><img src="img/h1-shrug.webp" data-p="shrug" alt="Bahaa shrug" loading="lazy" decoding="async"></div>
+          <div class="hname"><span class="en">Bahaa</span><span class="ar">بهاء</span></div>
         </div>
         <div class="host" data-host="2">
-          <div class="poses"><img src="img/h2-wave.webp" alt="Youssef wave" loading="lazy" decoding="async" class="on"><img src="img/h2-coffee.webp" alt="Youssef coffee" loading="lazy" decoding="async"><img src="img/h2-celebrate.webp" alt="Youssef celebrate" loading="lazy" decoding="async"><img src="img/h2-shocked.webp" alt="Youssef shocked" loading="lazy" decoding="async"><img src="img/h2-thinking.webp" alt="Youssef thinking" loading="lazy" decoding="async"></div>
-          <div class="hname"><b><span class="en">Youssef</span><span class="ar">يوسف</span></b><small>Host 02</small></div>
+          <div class="poses"><img src="img/h2-wave.webp" data-p="wave" alt="Youssef wave" loading="lazy" decoding="async" class="on"><img src="img/h2-coffee.webp" data-p="coffee" alt="Youssef coffee" loading="lazy" decoding="async"><img src="img/h2-celebrate.webp" data-p="celebrate" alt="Youssef celebrate" loading="lazy" decoding="async"><img src="img/h2-shocked.webp" data-p="shocked" alt="Youssef shocked" loading="lazy" decoding="async"><img src="img/h2-thinking.webp" data-p="thinking" alt="Youssef thinking" loading="lazy" decoding="async"></div>
+          <div class="hname"><span class="en">Youssef</span><span class="ar">يوسف</span></div>
         </div>
+      </div>
+      <h3 class="subh"><span class="en">Editing map</span><span class="ar">خريطة المونتاج</span></h3>
+      <div class="emap" id="emap">
+        <svg class="dsk" viewBox="0 0 1000 350" role="img" aria-label="Editing pipeline map"><path class="road" d="M90,80 H910 A90,90 0 0 1 910,260 H90"/><path class="road2" d="M90,80 H910 A90,90 0 0 1 910,260 H90"/><g class="stop" style="animation-delay:0.00s"><circle cx="90" cy="80" r="15"/><text class="num" x="90" y="84.5">01</text><text class="t1" x="90" y="52"><tspan class="en">Voice-over</tspan><tspan class="ar">الفويس أوفر</tspan></text><text class="t2" x="90" y="32"><tspan class="en">Your recorded voice</tspan><tspan class="ar">صوتك متسجل</tspan></text></g><g class="stop" style="animation-delay:1.71s"><circle cx="363.3333333333333" cy="80" r="15"/><text class="num" x="363.3333333333333" y="84.5">02</text><text class="t1" x="363.3333333333333" y="52"><tspan class="en">Word by word</tspan><tspan class="ar">تفريغ كلمة كلمة</tspan></text><text class="t2" x="363.3333333333333" y="32"><tspan class="en">Whisper, with timing</tspan><tspan class="ar">Whisper بالتوقيت</tspan></text></g><g class="stop" style="animation-delay:3.41s"><circle cx="636.6666666666666" cy="80" r="15"/><text class="num" x="636.6666666666666" y="84.5">03</text><text class="t1" x="636.6666666666666" y="52"><tspan class="en">Clean voice</tspan><tspan class="ar">تنضيف الصوت</tspan></text><text class="t2" x="636.6666666666666" y="32"><tspan class="en">Hum, hiss, compression</tspan><tspan class="ar">زنة ووش وكومبريسور</tspan></text></g><g class="stop" style="animation-delay:5.12s"><circle cx="910" cy="80" r="15"/><text class="num" x="910" y="84.5">04</text><text class="t1" x="910" y="52"><tspan class="en">Best take</tspan><tspan class="ar">أحسن تيك</tspan></text><text class="t2" x="910" y="32"><tspan class="en">Cut repeats, −14 LUFS</tspan><tspan class="ar">شيل الإعادات، −14 LUFS</tspan></text></g><g class="stop" style="animation-delay:6.88s"><circle cx="910" cy="260" r="15"/><text class="num" x="910" y="264.5">05</text><text class="t1" x="910" y="304"><tspan class="en">Match clips</tspan><tspan class="ar">مقاطع الماتش</tspan></text><text class="t2" x="910" y="322"><tspan class="en">Found and trimmed</tspan><tspan class="ar">بتتجاب وتتقطع</tspan></text></g><g class="stop" style="animation-delay:8.59s"><circle cx="636.6666666666667" cy="260" r="15"/><text class="num" x="636.6666666666667" y="264.5">06</text><text class="t1" x="636.6666666666667" y="304"><tspan class="en">On the words</tspan><tspan class="ar">على الكلام</tspan></text><text class="t2" x="636.6666666666667" y="322"><tspan class="en">Cards, clips, characters</tspan><tspan class="ar">كروت ومقاطع وكاركترز</tspan></text></g><g class="stop" style="animation-delay:10.29s"><circle cx="363.33333333333337" cy="260" r="15"/><text class="num" x="363.33333333333337" y="264.5">07</text><text class="t1" x="363.33333333333337" y="304"><tspan class="en">Animate</tspan><tspan class="ar">أنيميشن وريندر</tspan></text><text class="t2" x="363.33333333333337" y="322"><tspan class="en">Remotion</tspan><tspan class="ar">على Remotion</tspan></text></g><g class="stop" style="animation-delay:12.00s"><circle cx="90" cy="260" r="15"/><text class="num" x="90" y="264.5">08</text><text class="t1" x="90" y="304"><tspan class="en">Episode</tspan><tspan class="ar">الحلقة جاهزة</tspan></text><text class="t2" x="90" y="322"><tspan class="en">MP4, ready to post</tspan><tspan class="ar">MP4 جاهزة للنشر</tspan></text></g><circle class="cup" r="9" style="offset-path:path('M90,80 H910 A90,90 0 0 1 910,260 H90')"/></svg>
+        <svg class="mob" viewBox="0 0 330 742" role="img" aria-label="Editing pipeline map"><path class="road" d="M30,30 V702"/><path class="road2" d="M30,30 V702"/><g class="stop" style="animation-delay:0.00s"><circle cx="30" cy="30" r="15"/><text class="num" x="30" y="34.5">01</text><text class="t1 l" x="62" y="32"><tspan class="en">Voice-over</tspan><tspan class="ar">الفويس أوفر</tspan></text><text class="t2 l" x="62" y="52"><tspan class="en">Your recorded voice</tspan><tspan class="ar">صوتك متسجل</tspan></text></g><g class="stop" style="animation-delay:1.71s"><circle cx="30" cy="126" r="15"/><text class="num" x="30" y="130.5">02</text><text class="t1 l" x="62" y="128"><tspan class="en">Word by word</tspan><tspan class="ar">تفريغ كلمة كلمة</tspan></text><text class="t2 l" x="62" y="148"><tspan class="en">Whisper, with timing</tspan><tspan class="ar">Whisper بالتوقيت</tspan></text></g><g class="stop" style="animation-delay:3.43s"><circle cx="30" cy="222" r="15"/><text class="num" x="30" y="226.5">03</text><text class="t1 l" x="62" y="224"><tspan class="en">Clean voice</tspan><tspan class="ar">تنضيف الصوت</tspan></text><text class="t2 l" x="62" y="244"><tspan class="en">Hum, hiss, compression</tspan><tspan class="ar">زنة ووش وكومبريسور</tspan></text></g><g class="stop" style="animation-delay:5.14s"><circle cx="30" cy="318" r="15"/><text class="num" x="30" y="322.5">04</text><text class="t1 l" x="62" y="320"><tspan class="en">Best take</tspan><tspan class="ar">أحسن تيك</tspan></text><text class="t2 l" x="62" y="340"><tspan class="en">Cut repeats, −14 LUFS</tspan><tspan class="ar">شيل الإعادات، −14 LUFS</tspan></text></g><g class="stop" style="animation-delay:6.86s"><circle cx="30" cy="414" r="15"/><text class="num" x="30" y="418.5">05</text><text class="t1 l" x="62" y="416"><tspan class="en">Match clips</tspan><tspan class="ar">مقاطع الماتش</tspan></text><text class="t2 l" x="62" y="436"><tspan class="en">Found and trimmed</tspan><tspan class="ar">بتتجاب وتتقطع</tspan></text></g><g class="stop" style="animation-delay:8.57s"><circle cx="30" cy="510" r="15"/><text class="num" x="30" y="514.5">06</text><text class="t1 l" x="62" y="512"><tspan class="en">On the words</tspan><tspan class="ar">على الكلام</tspan></text><text class="t2 l" x="62" y="532"><tspan class="en">Cards, clips, characters</tspan><tspan class="ar">كروت ومقاطع وكاركترز</tspan></text></g><g class="stop" style="animation-delay:10.29s"><circle cx="30" cy="606" r="15"/><text class="num" x="30" y="610.5">07</text><text class="t1 l" x="62" y="608"><tspan class="en">Animate</tspan><tspan class="ar">أنيميشن وريندر</tspan></text><text class="t2 l" x="62" y="628"><tspan class="en">Remotion</tspan><tspan class="ar">على Remotion</tspan></text></g><g class="stop" style="animation-delay:12.00s"><circle cx="30" cy="702" r="15"/><text class="num" x="30" y="706.5">08</text><text class="t1 l" x="62" y="704"><tspan class="en">Episode</tspan><tspan class="ar">الحلقة جاهزة</tspan></text><text class="t2 l" x="62" y="724"><tspan class="en">MP4, ready to post</tspan><tspan class="ar">MP4 جاهزة للنشر</tspan></text></g><circle class="cup" r="9" style="offset-path:path('M30,30 V702')"/></svg>
       </div>
     </article>
 
     <article class="proj" id="tasabih">
       <div class="scene">
         <div class="st">
-        <div class="chap"><span>SC 05</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>05<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>TASABIH</span></div></div>
         <div class="ph">
           <div class="n"><span class="en">Tasabih</span><span class="ar">تسابيح</span></div>
           <div class="meta"><span class="en">Storyboard</span><span class="ar">ستوري بورد</span><span class="en">AI video</span><span class="ar">فيديو بالـ AI</span></div>
@@ -534,7 +586,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <article class="proj" id="hany">
       <div class="scene flip">
         <div class="st">
-        <div class="chap"><span>SC 06</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>06<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>HANY FOUAD</span></div></div>
         <div class="ph">
           <div class="n">Hany Fouad</div>
           <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">Reels</span><span class="ar">ريلز</span><span class="en">AI animation</span><span class="ar">أنيميشن بالـ AI</span><a href="https://www.instagram.com/hanyfouadarchitecture/" target="_blank" rel="noopener">@hanyfouadarchitecture ↗</a></div>
@@ -557,7 +609,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <article class="proj" id="mahmoud">
       <div class="scene">
         <div class="st">
-        <div class="chap"><span>SC 07</span><span>/ 07</span></div>
+        <div class="slate" aria-hidden="true"><i class="clap"></i><div class="sb"><span><small>SCENE</small>07<em>/07</em></span><span><small>TAKE</small>1</span><span><small>PROD.</small>MAHMOUD</span></div></div>
         <div class="ph">
           <div class="n">Mahmoud Design</div>
           <div class="meta"><span class="en">Photography</span><span class="ar">تصوير</span><span class="en">Editing</span><span class="ar">مونتاج</span><span class="en">Before &amp; after</span><span class="ar">قبل وبعد</span><a href="https://www.instagram.com/mahmoudnoureldindesign/reels/" target="_blank" rel="noopener">@mahmoudnoureldindesign ↗</a></div>
@@ -791,12 +843,19 @@ gl_FragColor=vec4(col,1.);}`;
   };
   requestAnimationFrame(frame);
 })();
-// Coffee Talks hosts: each one flips through his poses while on screen; tap to flip
-{ const hosts = [...document.querySelectorAll('.host')]; let on = false, k = 0;
+// Coffee Talks: the two hosts talk to each other; tap a host to change his pose
+{ const st = document.getElementById('stage'), bub = document.getElementById('bub'), bt = document.getElementById('bubt'), H = [...st.querySelectorAll('.host')];
+  const L = [[0,'wave','Remember that goal, Youssef?','فاكر الجون ده يا يوسف؟'],[1,'thinking','Which one? There are a hundred.','أنهي واحد؟ دول مية.'],[0,'coffee','Pour the coffee, it\'s a long one.','صب القهوة، الحكاية طويلة.'],[1,'shocked','Wait… the 90th minute one?!','استنى… بتاع الدقيقة 90؟!'],[0,'shrug','Football has no logic, man.','الكورة ملهاش كبير يا عم.'],[1,'celebrate','GOOOAL!','جوووووون!'],[0,'celebrate','Same time, next episode.','نتقابل الحلقة الجاية.'],[1,'coffee','I\'ll bring the coffee.','والقهوة عليّا.']];
+  const pose = (el, p) => el.querySelectorAll('.poses img').forEach(i => i.classList.toggle('on', p ? i.dataset.p === p : false));
   const flip = el => { const im = [...el.querySelectorAll('.poses img')], i = im.findIndex(x => x.classList.contains('on')); im[i].classList.remove('on'); im[(i + 1) % im.length].classList.add('on'); };
-  hosts.forEach(el => el.addEventListener('click', () => flip(el)));
-  new IntersectionObserver(es => es.forEach(e => on = e.isIntersecting)).observe(document.getElementById('stage'));
-  setInterval(() => { if (on && !document.hidden) flip(hosts[k++ % hosts.length]); }, 900); }
+  H.forEach(el => el.addEventListener('click', () => flip(el)));
+  let on = false, k = 0, tm = 0;
+  const say = () => { if (!on || document.hidden) { tm = 0; return } const [w, p, en, ar] = L[k++ % L.length], el = H[w];
+    pose(el, p); H.forEach(x => x.classList.toggle('talk', x === el)); bub.classList.remove('on');
+    setTimeout(() => { bt.textContent = document.documentElement.lang === 'ar' ? ar : en; bub.className = 'bub on s' + (w + 1); }, 160);
+    tm = setTimeout(say, 2600); };
+  new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if (on && !tm) say() }), {threshold: .35}).observe(st); }
+{ const em = document.getElementById('emap'); new IntersectionObserver(es => es.forEach(e => em.classList.toggle('vis', e.isIntersecting))).observe(em); }
 // timecodes: each viewer shows its clip time; the hero counts up; the HUD follows the scroll
 const tc = s => { const f = Math.floor((s % 1) * 24), t = Math.floor(s); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60, f].map(n => String(n).padStart(2, '0')).join(':'); };
 document.querySelectorAll('.viewer video').forEach(v => { const o = v.parentElement.querySelector('.tc'); v.addEventListener('timeupdate', () => { o.textContent = tc(v.currentTime) }); });
