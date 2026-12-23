@@ -128,10 +128,37 @@ html[lang=ar] .ph .n{line-height:1.15;letter-spacing:0}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 .r2{grid-row:span 2}
 .ct-cov{aspect-ratio:2/1}
+/* cinematic scenes: each project opens like a clip in an editing viewer */
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.scene.flip .st{order:2}
+.scene:has(.viewer.v){grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr)}
+.scene .ph{flex-direction:column;align-items:flex-start;justify-content:flex-start;margin-bottom:18px}
+.scene .one{margin:0}
+.chap{display:flex;gap:8px;font:500 12px var(--mono);letter-spacing:.12em;color:var(--mute);margin-bottom:16px}.chap span:first-child{color:var(--red)}
+.viewer,.pic{position:relative;margin:0}
+.viewer{background:#000;border-radius:4px;overflow:hidden;outline:1px solid #222;outline-offset:6px}
+.viewer.h{aspect-ratio:16/9}
+.viewer.v{aspect-ratio:9/16;width:min(100%,calc(74vh*9/16));justify-self:center}
+.viewer video,.viewer img{width:100%;height:100%;object-fit:cover;display:block}
+.cm{position:absolute;width:18px;height:18px;border:0 solid rgba(255,255,255,.85);z-index:3;pointer-events:none}
+.cm.a{top:12px;left:12px;border-width:2px 0 0 2px}.cm.b{top:12px;right:12px;border-width:2px 2px 0 0}.cm.c{bottom:12px;left:12px;border-width:0 0 2px 2px}.cm.d{bottom:12px;right:12px;border-width:0 2px 2px 0}
+.vlab,.tc{position:absolute;z-index:3;font:500 11px var(--mono);letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;direction:ltr}
+.vlab{top:16px;left:40px}.tc{bottom:16px;right:40px;font-variant-numeric:tabular-nums}
+.tc::before{content:"▶ ";color:var(--red)}
+.pic .vlab{top:22px;left:44px}.pic .tc{bottom:22px;right:44px}
+#hud{position:fixed;z-index:25;bottom:22px;inset-inline-start:22px;padding:9px 14px;background:#0b0b0b;border:1px solid var(--line);border-radius:4px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--mute);direction:ltr;opacity:0;transform:translateY(10px);transition:.35s;pointer-events:none;font-variant-numeric:tabular-nums}
+#hud.on{opacity:1;transform:none}#hud b{color:var(--red);font-weight:500}#hud #hudn{color:#fff}
+@media(max-width:860px){.scene,.scene:has(.viewer.v){grid-template-columns:1fr}.scene.flip .st{order:0}.viewer.v{width:min(78%,calc(70vh*9/16))}#hud{display:none}}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:radial-gradient(70% 60% at 50% 100%,rgba(224,49,43,.35),transparent 70%),#111;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,48px) clamp(12px,4vw,48px) 0;overflow:hidden}
+.host{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.poses{position:relative;width:100%;height:clamp(260px,34vw,460px)}
+.poses img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;opacity:0;transform:translateY(8px) scale(.98);transition:opacity .18s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.poses img.on{opacity:1;transform:none}
+.host:hover .poses img.on{transform:translateY(-6px)}
+.hname{display:flex;gap:10px;align-items:baseline;padding:12px 0 16px;border-top:1px solid rgba(255,255,255,.12);width:100%;justify-content:center}
+.hname b{font-size:clamp(18px,2vw,26px);color:#fff}.hname small{font:500 12px var(--mono);color:var(--mute)}
 @media(max-width:700px){.g>.m12{grid-column:span 12}.g>.m4{grid-column:span 4}}
 .badge{contain:paint}
-@media(min-width:701px){.g>.chr{grid-column:span 2}}
-.chr{aspect-ratio:3/4;background:#f4f3ef!important}.chr img{object-fit:contain!important}
 .subh{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:34px 0 14px}html[lang=ar] .subh{font:600 15px Cairo,sans-serif;letter-spacing:0}@media(max-width:700px){.ct-cov{aspect-ratio:16/10}}
 .sq{aspect-ratio:1}.pt{aspect-ratio:4/5}.tall{aspect-ratio:9/16}.ls{aspect-ratio:16/9}
 .white{background:#fff!important}.white img{object-fit:contain;padding:8%}
@@ -189,7 +216,7 @@ html[lang=ar] .mq span{letter-spacing:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes mqr{to{transform:translateX(50%)}}
 .proj{counter-increment:proj;content-visibility:auto;contain-intrinsic-size:auto 1100px}
-.ph .n::before{content:"0" counter(proj) " /";display:block;font:600 14px Poppins,sans-serif;letter-spacing:.05em;color:var(--red);margin-bottom:12px}
+
 .svc div{transition:background .3s}
 .svc div:hover{background:#151515}
 .svc b{transition:transform .3s}
@@ -304,7 +331,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </head>
 <body>
 
-<canvas id="water" aria-hidden="true"></canvas><div id="prog"></div><div id="cur" aria-hidden="true"><b>View</b></div>
+<canvas id="water" aria-hidden="true"></canvas><div id="prog"></div><div id="hud" aria-hidden="true"><b>▶</b> <span id="hudc">SC 01 / 07</span> <span id="hudn"></span> <span id="hudt">00:00:00:00</span></div><div id="cur" aria-hidden="true"><b>View</b></div>
 <nav><div class="in">
   <a class="logo" href="#top">AHMED</a>
   <div class="links">
@@ -334,7 +361,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a class="btn o" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معايا</span></a>
     </div>
   </div>
-  <div class="pic"><img src="img/portrait.webp" srcset="img/portrait.webp 747w" sizes="(max-width:860px) 100vw, 45vw" alt="Ahmed Bahaa" fetchpriority="high" decoding="async" width="747" height="948"></div>
+  <div class="pic"><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A000_C001 · AHMED_BAHAA</span><span class="tc" id="htc">00:00:00:00</span><img src="img/portrait.webp" srcset="img/portrait.webp 747w" sizes="(max-width:860px) 100vw, 45vw" alt="Ahmed Bahaa" fetchpriority="high" decoding="async" width="747" height="948"></div>
   <a class="badge" href="#services" aria-label="Scroll to services">
     <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#circ" textLength="230" lengthAdjust="spacing">AI CREATIVE DIRECTOR ✦ CONTENT CREATOR ✦ </textPath></text></svg>
     <span aria-hidden="true">↓</span>
@@ -385,50 +412,65 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <h2><span class="en">Selected <em>work.</em></span><span class="ar">أعمال <em>مختارة.</em></span></h2>
 
     <article class="proj" id="divan">
-      <div class="ph">
-        <div class="n">Divan</div>
-        <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">AI product shoot</span><span class="ar">تصوير منتج بالـ AI</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
+      <div class="scene">
+        <div class="st">
+        <div class="chap"><span>SC 01</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n">Divan</div>
+          <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">AI product shoot</span><span class="ar">تصوير منتج بالـ AI</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
+        </div>
+          <p class="one"><span class="en">A Turkish-inspired coffee brand, from logo to launch ad.</span><span class="ar">براند قهوة بروح تركية، من اللوجو لحد إعلان الإطلاق.</span></p>
+          </div>
+      <figure class="viewer v"><video data-poster="vid/divan-v2.webp" muted loop playsinline preload="none"><source src="vid/divan-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v2.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A001_C014 · DIVAN</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <p class="one"><span class="en">A Turkish-inspired coffee brand, from logo to launch ad.</span><span class="ar">براند قهوة بروح تركية، من اللوجو لحد إعلان الإطلاق.</span></p>
       <div class="g">
-        <div class="c4 r2"><video data-poster="vid/divan-v2.webp" muted loop playsinline preload="none"><source src="vid/divan-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v2.mp4" type="video/mp4"></video></div>
         <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-11.webp" srcset="img/divan-11-s.webp 720w, img/divan-11.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan gold logo"></button>
         <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-12.webp" srcset="img/divan-12-s.webp 720w, img/divan-12.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan pack on stone"></button>
         <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-7.webp" srcset="img/divan-7-s.webp 720w, img/divan-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee roaster"></button>
-        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-4.webp" srcset="img/divan-4-s.webp 720w, img/divan-4.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee pouring"></button>
+        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-4.webp" srcset="img/divan-4-s.webp 720w, img/divan-4.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee pouring"></button>
         <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-1.webp" srcset="img/divan-1-s.webp 720w, img/divan-1.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Barista holding Divan"></button>
         <div class="c4 pt"><video data-poster="vid/divan-v1.webp" muted loop playsinline preload="none"><source src="vid/divan-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v1.mp4" type="video/mp4"></video></div>
-        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-5.webp" srcset="img/divan-5.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Man opening Divan pack"></button>
+        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-5.webp" srcset="img/divan-5.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Man opening Divan pack"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-8.webp" srcset="img/divan-8-s.webp 720w, img/divan-8.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on green armchair"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-2.webp" srcset="img/divan-2-s.webp 720w, img/divan-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on velvet stool"></button>
         <div class="c3 pt"><video data-poster="vid/divan-v3.webp" muted loop playsinline preload="none"><source src="vid/divan-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v3.mp4" type="video/mp4"></video></div>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-6.webp" srcset="img/divan-6-s.webp 720w, img/divan-6.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack in coffee beans"></button>
       </div>
     </article>
 
     <article class="proj" id="azaz">
-      <div class="ph">
-        <div class="n"><span class="en">El Azaz</span><span class="ar">الأزاز</span></div>
-        <div class="meta"><span class="en">AI campaign</span><span class="ar">حملة بالـ AI</span><span class="en">Gulf market</span><span class="ar">سوق الخليج</span><span class="en">Content strategy</span><span class="ar">استراتيجية محتوى</span></div>
+      <div class="scene flip">
+        <div class="st">
+        <div class="chap"><span>SC 02</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n"><span class="en">El Azaz</span><span class="ar">الأزاز</span></div>
+          <div class="meta"><span class="en">AI campaign</span><span class="ar">حملة بالـ AI</span><span class="en">Gulf market</span><span class="ar">سوق الخليج</span><span class="en">Content strategy</span><span class="ar">استراتيجية محتوى</span></div>
+        </div>
+          <p class="one"><span class="en">Gulf heritage gifts, told through desert, family and craft.</span><span class="ar">هدايا من التراث الخليجي، بنحكيها من خلال الصحرا والعيلة والحرفة.</span></p>
+          </div>
+      <figure class="viewer h"><video data-poster="vid/azaz-v3.webp" muted loop playsinline preload="none"><source src="vid/azaz-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v3.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A002_C003 · AZAZ</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <p class="one"><span class="en">Gulf heritage gifts, told through desert, family and craft.</span><span class="ar">هدايا من التراث الخليجي، بنحكيها من خلال الصحرا والعيلة والحرفة.</span></p>
       <div class="g">
-        <div class="c12 ls"><video data-poster="vid/azaz-v3.webp" muted loop playsinline preload="none"><source src="vid/azaz-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v3.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall"><video data-poster="vid/azaz-v1.webp" muted loop playsinline preload="none"><source src="vid/azaz-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v1.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall"><video data-poster="vid/azaz-v2.webp" muted loop playsinline preload="none"><source src="vid/azaz-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v2.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall"><video data-poster="vid/azaz-v4.webp" muted loop playsinline preload="none"><source src="vid/azaz-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v4.mp4" type="video/mp4"></video></div>
-        <button class="c4 sq white"><img loading="lazy" decoding="async" src="img/azaz-1.webp" srcset="img/azaz-1-s.webp 720w, img/azaz-1.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Embroidered velvet bag"></button>
-        <button class="c4 sq white"><img loading="lazy" decoding="async" src="img/azaz-2.webp" srcset="img/azaz-2-s.webp 720w, img/azaz-2.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Camel bag"></button>
-        <button class="c4 sq white"><img loading="lazy" decoding="async" src="img/azaz-5.webp" srcset="img/azaz-5.webp 480w" sizes="(max-width:700px) 50vw, 410px" alt="Thermos set"></button>
+        <div class="c4 tall m4"><video data-poster="vid/azaz-v1.webp" muted loop playsinline preload="none"><source src="vid/azaz-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v1.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall m4"><video data-poster="vid/azaz-v2.webp" muted loop playsinline preload="none"><source src="vid/azaz-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v2.mp4" type="video/mp4"></video></div>
+        <div class="c4 tall m4"><video data-poster="vid/azaz-v4.webp" muted loop playsinline preload="none"><source src="vid/azaz-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v4.mp4" type="video/mp4"></video></div>
+        <button class="c4 sq white m4"><img loading="lazy" decoding="async" src="img/azaz-1.webp" srcset="img/azaz-1-s.webp 720w, img/azaz-1.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Embroidered velvet bag"></button>
+        <button class="c4 sq white m4"><img loading="lazy" decoding="async" src="img/azaz-2.webp" srcset="img/azaz-2-s.webp 720w, img/azaz-2.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Camel bag"></button>
+        <button class="c4 sq white m4"><img loading="lazy" decoding="async" src="img/azaz-5.webp" srcset="img/azaz-5.webp 480w" sizes="(max-width:700px) 50vw, 410px" alt="Thermos set"></button>
       </div>
     </article>
 
     <article class="proj" id="bahboury">
-      <div class="ph">
-        <div class="n">Bahboury's</div>
-        <div class="meta"><span class="en">Rebranding</span><span class="ar">ريبراندينج</span><span class="en">Packaging</span><span class="ar">تغليف</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
+      <div class="scene">
+        <div class="st">
+        <div class="chap"><span>SC 03</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n">Bahboury's</div>
+          <div class="meta"><span class="en">Rebranding</span><span class="ar">ريبراندينج</span><span class="en">Packaging</span><span class="ar">تغليف</span><span class="en">AI ad</span><span class="ar">إعلان بالـ AI</span></div>
+        </div>
+          <p class="one"><span class="en">A Madinet Nasr burger spot turned into a full brand.</span><span class="ar">محل برجر في مدينة نصر بقى براند كامل.</span></p>
+          </div>
+      <figure class="viewer h"><video data-poster="vid/bb-v4.webp" muted loop playsinline preload="none"><source src="vid/bb-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v4.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A003_C021 · BAHBOURY</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <p class="one"><span class="en">A Madinet Nasr burger spot turned into a full brand.</span><span class="ar">محل برجر في مدينة نصر بقى براند كامل.</span></p>
       <div class="g">
         <button class="c5 r2"><img loading="lazy" decoding="async" src="img/bb-1.webp" srcset="img/bb-1-s.webp 720w, img/bb-1.webp 1046w" sizes="(max-width:700px) 50vw, 620px" alt="Times Square style billboard"></button>
         <div class="c7 ls"><video data-poster="vid/bb-v1.webp" muted loop playsinline preload="none"><source src="vid/bb-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v1.mp4" type="video/mp4"></video></div>
@@ -437,64 +479,74 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-4.webp" srcset="img/bb-4.webp 302w" sizes="(max-width:700px) 50vw, 410px" alt="Hand on burger"></button>
         <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-3.webp" srcset="img/bb-3.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Box and fries"></button>
         <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-7.webp" srcset="img/bb-7-s.webp 720w, img/bb-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Burger on dark"></button>
-        <div class="c12 ls"><video data-poster="vid/bb-v4.webp" muted loop playsinline preload="none"><source src="vid/bb-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v4.mp4" type="video/mp4"></video></div>
       </div>
     </article>
 
     <article class="proj" id="coffeetalks">
-      <div class="ph">
-        <div class="n"><span class="en">Coffee Talks</span><span class="ar">حكي القهاوي</span></div>
-        <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">3D design</span><span class="ar">تصميم 3D</span><span class="en">Game cards</span><span class="ar">كروت لعبة</span><a href="https://www.instagram.com/coffee.talks_/" target="_blank" rel="noopener">@coffee.talks_ ↗</a></div>
+      <div class="scene flip">
+        <div class="st">
+        <div class="chap"><span>SC 04</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n"><span class="en">Coffee Talks</span><span class="ar">حكي القهاوي</span></div>
+          <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">3D design</span><span class="ar">تصميم 3D</span><span class="en">Game cards</span><span class="ar">كروت لعبة</span><a href="https://www.instagram.com/coffee.talks_/" target="_blank" rel="noopener">@coffee.talks_ ↗</a></div>
+        </div>
+          <p class="one"><span class="en">A football storytelling show: identity and a full set of 3D game cards.</span><span class="ar">برنامج حكايات كورة: الهوية ومجموعة كاملة من كروت الـ 3D.</span></p>
+          </div>
+      <figure class="viewer h"><img loading="lazy" decoding="async" src="img/ct-cover.webp" srcset="img/ct-cover-s.webp 720w, img/ct-cover.webp 1400w" sizes="(max-width:860px) 100vw, 720px" alt="Coffee Talks stadium cover"><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A004_STILL · COFFEETALKS</span><span class="tc">STILL</span></figure>
       </div>
-      <p class="one"><span class="en">A football storytelling show: identity and a full set of 3D game cards.</span><span class="ar">برنامج حكايات كورة: الهوية ومجموعة كاملة من كروت الـ 3D.</span></p>
       <div class="g">
-        <button class="c4 sq m12"><img loading="lazy" decoding="async" src="img/ct-logo.webp" srcset="img/ct-logo-s.webp 720w, img/ct-logo.webp 1400w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee Talks logo"></button>
-        <button class="c8 ct-cov"><img loading="lazy" decoding="async" src="img/ct-cover.webp" srcset="img/ct-cover-s.webp 720w, img/ct-cover.webp 1400w" sizes="(max-width:700px) 100vw, 820px" alt="Stadium cover"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-1.webp" srcset="img/ct-1-s.webp 720w, img/ct-1.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: stadium"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-2.webp" srcset="img/ct-2-s.webp 720w, img/ct-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: shirt"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-5.webp" srcset="img/ct-5-s.webp 720w, img/ct-5.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: whistle"></button>
         <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-7.webp" srcset="img/ct-7-s.webp 720w, img/ct-7.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: scoreboard"></button>
       </div>
       <h3 class="subh"><span class="en">Characters</span><span class="ar">الكاركترز</span></h3>
-      <div class="g">
-        <button class="c4 chr"><img loading="lazy" decoding="async" src="img/ct-sheet-b.webp" srcset="img/ct-sheet-b-s.webp 420w, img/ct-sheet-b.webp 864w" sizes="(max-width:700px) 50vw, 410px" alt="Bahaa character model sheet"></button>
-        <button class="c4 chr"><img loading="lazy" decoding="async" src="img/ct-ch-b1.webp" srcset="img/ct-ch-b1-s.webp 420w, img/ct-ch-b1.webp 864w" sizes="(max-width:700px) 50vw, 410px" alt="Bahaa waving"></button>
-        <button class="c4 chr"><img loading="lazy" decoding="async" src="img/ct-ch-b2.webp" srcset="img/ct-ch-b2-s.webp 420w, img/ct-ch-b2.webp 864w" sizes="(max-width:700px) 50vw, 410px" alt="Bahaa with coffee"></button>
-        <button class="c4 chr"><img loading="lazy" decoding="async" src="img/ct-sheet-y.webp" srcset="img/ct-sheet-y-s.webp 420w, img/ct-sheet-y.webp 864w" sizes="(max-width:700px) 50vw, 410px" alt="Yousef character model sheet"></button>
-        <button class="c4 chr"><img loading="lazy" decoding="async" src="img/ct-ch-y1.webp" srcset="img/ct-ch-y1-s.webp 420w, img/ct-ch-y1.webp 864w" sizes="(max-width:700px) 50vw, 410px" alt="Yousef with coffee"></button>
-        <button class="c4 chr"><img loading="lazy" decoding="async" src="img/ct-ch-y2.webp" srcset="img/ct-ch-y2-s.webp 420w, img/ct-ch-y2.webp 864w" sizes="(max-width:700px) 50vw, 410px" alt="Yousef cheering"></button>
+      <div class="stage" id="stage">
+        <div class="host" data-host="1">
+          <div class="poses"><img src="img/h1-wave.webp" alt="Bahaa wave" loading="lazy" decoding="async" class="on"><img src="img/h1-coffee.webp" alt="Bahaa coffee" loading="lazy" decoding="async"><img src="img/h1-celebrate.webp" alt="Bahaa celebrate" loading="lazy" decoding="async"><img src="img/h1-shocked.webp" alt="Bahaa shocked" loading="lazy" decoding="async"><img src="img/h1-shrug.webp" alt="Bahaa shrug" loading="lazy" decoding="async"></div>
+          <div class="hname"><b><span class="en">Bahaa</span><span class="ar">بهاء</span></b><small>Host 01</small></div>
+        </div>
+        <div class="host" data-host="2">
+          <div class="poses"><img src="img/h2-wave.webp" alt="Youssef wave" loading="lazy" decoding="async" class="on"><img src="img/h2-coffee.webp" alt="Youssef coffee" loading="lazy" decoding="async"><img src="img/h2-celebrate.webp" alt="Youssef celebrate" loading="lazy" decoding="async"><img src="img/h2-shocked.webp" alt="Youssef shocked" loading="lazy" decoding="async"><img src="img/h2-thinking.webp" alt="Youssef thinking" loading="lazy" decoding="async"></div>
+          <div class="hname"><b><span class="en">Youssef</span><span class="ar">يوسف</span></b><small>Host 02</small></div>
+        </div>
       </div>
     </article>
 
     <article class="proj" id="tasabih">
-      <div class="ph">
-        <div class="n"><span class="en">Tasabih</span><span class="ar">تسابيح</span></div>
-        <div class="meta"><span class="en">Storyboard</span><span class="ar">ستوري بورد</span><span class="en">AI video</span><span class="ar">فيديو بالـ AI</span></div>
+      <div class="scene">
+        <div class="st">
+        <div class="chap"><span>SC 05</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n"><span class="en">Tasabih</span><span class="ar">تسابيح</span></div>
+          <div class="meta"><span class="en">Storyboard</span><span class="ar">ستوري بورد</span><span class="en">AI video</span><span class="ar">فيديو بالـ AI</span></div>
+        </div>
+          <p class="one"><span class="en">Prayer beads left in waiting rooms as ongoing charity, from storyboard to film.</span><span class="ar">مسابح في أماكن الانتظار كصدقة جارية، من الستوري بورد للفيلم.</span></p>
+          </div>
+      <figure class="viewer v"><video data-poster="vid/tas-v1.webp" muted loop playsinline preload="none"><source src="vid/tas-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v1.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A005_C007 · TASABIH</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <p class="one"><span class="en">Prayer beads left in waiting rooms as ongoing charity, from storyboard to film.</span><span class="ar">مسابح في أماكن الانتظار كصدقة جارية، من الستوري بورد للفيلم.</span></p>
       <div class="g">
-        <div class="c4 tall m4"><video data-poster="vid/tas-v1.webp" muted loop playsinline preload="none"><source src="vid/tas-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v1.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall m4"><video data-poster="vid/tas-v2.webp" muted loop playsinline preload="none"><source src="vid/tas-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v2.mp4" type="video/mp4"></video></div>
-        <button class="c4 tall m4"><img loading="lazy" decoding="async" src="img/tas-1.webp" srcset="img/tas-1.webp 678w" sizes="(max-width:700px) 50vw, 410px" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
-        <button class="c12"><img loading="lazy" decoding="async" src="img/tas-2.webp" srcset="img/tas-2-s.webp 720w, img/tas-2.webp 915w" sizes="(max-width:700px) 100vw, 1240px" alt="Storyboard"></button>
+        <div class="c6 pt"><video data-poster="vid/tas-v2.webp" muted loop playsinline preload="none"><source src="vid/tas-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v2.mp4" type="video/mp4"></video></div>
+        <button class="c6 pt"><img loading="lazy" decoding="async" src="img/tas-1.webp" srcset="img/tas-1.webp 678w" sizes="(max-width:700px) 50vw, 410px" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
       </div>
     </article>
 
     <article class="proj" id="hany">
-      <div class="ph">
-        <div class="n">Hany Fouad</div>
-        <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">Reels</span><span class="ar">ريلز</span><span class="en">AI animation</span><span class="ar">أنيميشن بالـ AI</span><a href="https://www.instagram.com/hanyfouadarchitecture/" target="_blank" rel="noopener">@hanyfouadarchitecture ↗</a></div>
+      <div class="scene flip">
+        <div class="st">
+        <div class="chap"><span>SC 06</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n">Hany Fouad</div>
+          <div class="meta"><span class="en">Identity</span><span class="ar">هوية</span><span class="en">Reels</span><span class="ar">ريلز</span><span class="en">AI animation</span><span class="ar">أنيميشن بالـ AI</span><a href="https://www.instagram.com/hanyfouadarchitecture/" target="_blank" rel="noopener">@hanyfouadarchitecture ↗</a></div>
+        </div>
+          <p class="one"><span class="en">An architecture studio rebuilt as a personal brand, with 3D renders brought to life.</span><span class="ar">استوديو عمارة اتعمل كبراند شخصي، وتصميماته الـ 3D بقت بتتحرك.</span></p>
+          </div>
+      <figure class="viewer h"><video data-poster="vid/hv-7.webp" muted loop playsinline preload="none"><source src="vid/hv-7.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-7.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A006_C013 · HANY</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <p class="one"><span class="en">An architecture studio rebuilt as a personal brand, with 3D renders brought to life.</span><span class="ar">استوديو عمارة اتعمل كبراند شخصي، وتصميماته الـ 3D بقت بتتحرك.</span></p>
       <div class="g">
-        <div class="c12 ls"><video data-poster="vid/hv-7.webp" muted loop playsinline preload="none"><source src="vid/hv-7.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-7.mp4" type="video/mp4"></video></div>
         <div class="c4 tall m4"><video data-poster="vid/hv-2.webp" muted loop playsinline preload="none"><source src="vid/hv-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-2.mp4" type="video/mp4"></video></div>
         <div class="c4 tall m4"><video data-poster="vid/hv-4.webp" muted loop playsinline preload="none"><source src="vid/hv-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-4.mp4" type="video/mp4"></video></div>
         <div class="c4 tall m4"><video data-poster="vid/hv-5.webp" muted loop playsinline preload="none"><source src="vid/hv-5.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-5.mp4" type="video/mp4"></video></div>
-        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-card.webp" srcset="img/hi-card-s.webp 720w, img/hi-card.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Gold foil business card"></button>
-        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-stitch.webp" srcset="img/hi-stitch-s.webp 720w, img/hi-stitch.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Stitched card detail"></button>
-        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-mono.webp" srcset="img/hi-mono-s.webp 720w, img/hi-mono.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Monogram on card"></button>
-        <button class="c3 sq"><img loading="lazy" decoding="async" src="img/hi-brochure.webp" srcset="img/hi-brochure-s.webp 720w, img/hi-brochure.webp 1400w" sizes="(max-width:700px) 50vw, 310px" alt="Tri-fold brochure"></button>
         <div class="c6 ls"><video data-poster="vid/hv-1.webp" muted loop playsinline preload="none"><source src="vid/hv-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-1.mp4" type="video/mp4"></video></div>
         <div class="c6 ls"><video data-poster="vid/hv-3.webp" muted loop playsinline preload="none"><source src="vid/hv-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-3.mp4" type="video/mp4"></video></div>
         <div class="c6 ls"><video data-poster="vid/hv-8.webp" muted loop playsinline preload="none"><source src="vid/hv-8.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-8.mp4" type="video/mp4"></video></div>
@@ -503,16 +555,21 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </article>
 
     <article class="proj" id="mahmoud">
-      <div class="ph">
-        <div class="n">Mahmoud Design</div>
-        <div class="meta"><span class="en">Photography</span><span class="ar">تصوير</span><span class="en">Editing</span><span class="ar">مونتاج</span><span class="en">Before &amp; after</span><span class="ar">قبل وبعد</span><a href="https://www.instagram.com/mahmoudnoureldindesign/reels/" target="_blank" rel="noopener">@mahmoudnoureldindesign ↗</a></div>
+      <div class="scene">
+        <div class="st">
+        <div class="chap"><span>SC 07</span><span>/ 07</span></div>
+        <div class="ph">
+          <div class="n">Mahmoud Design</div>
+          <div class="meta"><span class="en">Photography</span><span class="ar">تصوير</span><span class="en">Editing</span><span class="ar">مونتاج</span><span class="en">Before &amp; after</span><span class="ar">قبل وبعد</span><a href="https://www.instagram.com/mahmoudnoureldindesign/reels/" target="_blank" rel="noopener">@mahmoudnoureldindesign ↗</a></div>
+        </div>
+          <p class="one"><span class="en">Before-and-after reels, smart-home features and finishing tips for an interior design studio. One reel reached 95.2K views.</span><span class="ar">ريلز قبل وبعد، وحاجات السمارت هوم، ونصايح تشطيب لاستوديو تصميم داخلي. ريل واحد وصل 95.2 ألف مشاهدة.</span></p>
+          </div>
+      <figure class="viewer v"><video data-poster="vid/md-1.webp" muted loop playsinline preload="none"><source src="vid/md-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-1.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A007_C001 · MAHMOUD</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <p class="one"><span class="en">Before-and-after reels, smart-home features and finishing tips for an interior design studio. One reel reached 95.2K views.</span><span class="ar">ريلز قبل وبعد، وحاجات السمارت هوم، ونصايح تشطيب لاستوديو تصميم داخلي. ريل واحد وصل 95.2 ألف مشاهدة.</span></p>
       <div class="g">
-        <a class="c3 tall" href="https://www.instagram.com/mahmoudnoureldindesign/reel/Df2-yegJYCl/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-1.webp" muted loop playsinline preload="none"><source src="vid/md-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-1.mp4" type="video/mp4"></video><span class="tag">95.2K</span></a>
-        <a class="c3 tall" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DZ_EsRPMFSD/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-2.webp" muted loop playsinline preload="none"><source src="vid/md-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-2.mp4" type="video/mp4"></video><span class="tag">63.1K</span></a>
-        <a class="c3 tall" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DfXjlU6xbx6/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-3.webp" muted loop playsinline preload="none"><source src="vid/md-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-3.mp4" type="video/mp4"></video><span class="tag">74.1K</span></a>
-        <a class="c3 tall" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DeXQeXFRmnd/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-4.webp" muted loop playsinline preload="none"><source src="vid/md-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-4.mp4" type="video/mp4"></video><span class="tag">24.1K</span></a>
+        <a class="c4 tall m4" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DZ_EsRPMFSD/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-2.webp" muted loop playsinline preload="none"><source src="vid/md-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-2.mp4" type="video/mp4"></video></a>
+        <a class="c4 tall m4" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DfXjlU6xbx6/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-3.webp" muted loop playsinline preload="none"><source src="vid/md-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-3.mp4" type="video/mp4"></video></a>
+        <a class="c4 tall m4" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DeXQeXFRmnd/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-4.webp" muted loop playsinline preload="none"><source src="vid/md-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-4.mp4" type="video/mp4"></video></a>
       </div>
     </article>
   </div>
@@ -609,7 +666,7 @@ const maxPlay = 4, playing = [];
 const playV = v => { const i = playing.indexOf(v); if (i > -1) playing.splice(i, 1); playing.push(v); while (playing.length > maxPlay) playing.shift().pause(); v.play().catch(() => {}) };
 const stopV = v => { const i = playing.indexOf(v); if (i > -1) playing.splice(i, 1); v.pause() };
 const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v._init) { v._init = 1; if (!av1ok) { const s = v.querySelector('source[src$=".av1.mp4"]'); if (s) s.remove() } v.preload = 'auto'; v.load() } playV(v) } else stopV(v) }), {threshold: .25});
-document.querySelectorAll('.g video').forEach(v => io.observe(v));
+document.querySelectorAll('.g video, .viewer video').forEach(v => io.observe(v));
 // posters load only as you get close (one screen ahead)
 const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const v = e.target; v.poster = v.dataset.poster; pio.unobserve(v) } }), {rootMargin: '100% 0px'});
 document.querySelectorAll('video[data-poster]').forEach(v => pio.observe(v));
@@ -628,7 +685,7 @@ const mqRow = services.map(s => `<span>${dual(s[0], s[1])}</span><i>✦</i>`).jo
 mq.innerHTML = mqRow + mqRow;
 
 // blur-in reveal on scroll
-document.querySelectorAll('h2, .ph, .one, .svc > div, .g > *, .stat, .cl a, .rpanel, .step').forEach(el => {
+document.querySelectorAll('h2, .scene, .svc > div, .g > *, .stat, .cl a, .rpanel, .step').forEach(el => {
   el.classList.add('rv');
   el.style.setProperty('--d', Math.min([...el.parentElement.children].indexOf(el) % 6, 5));
 });
@@ -734,6 +791,24 @@ gl_FragColor=vec4(col,1.);}`;
   };
   requestAnimationFrame(frame);
 })();
+// Coffee Talks hosts: each one flips through his poses while on screen; tap to flip
+{ const hosts = [...document.querySelectorAll('.host')]; let on = false, k = 0;
+  const flip = el => { const im = [...el.querySelectorAll('.poses img')], i = im.findIndex(x => x.classList.contains('on')); im[i].classList.remove('on'); im[(i + 1) % im.length].classList.add('on'); };
+  hosts.forEach(el => el.addEventListener('click', () => flip(el)));
+  new IntersectionObserver(es => es.forEach(e => on = e.isIntersecting)).observe(document.getElementById('stage'));
+  setInterval(() => { if (on && !document.hidden) flip(hosts[k++ % hosts.length]); }, 900); }
+// timecodes: each viewer shows its clip time; the hero counts up; the HUD follows the scroll
+const tc = s => { const f = Math.floor((s % 1) * 24), t = Math.floor(s); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60, f].map(n => String(n).padStart(2, '0')).join(':'); };
+document.querySelectorAll('.viewer video').forEach(v => { const o = v.parentElement.querySelector('.tc'); v.addEventListener('timeupdate', () => { o.textContent = tc(v.currentTime) }); });
+{ const htc = document.getElementById('htc'), t0 = performance.now(); setInterval(() => { if (scrollY < innerHeight) htc.textContent = tc((performance.now() - t0) / 1000) }, 1000 / 12); }
+{ const hud = document.getElementById('hud'), hc = document.getElementById('hudc'), hn = document.getElementById('hudn'), ht = document.getElementById('hudt'), work = document.getElementById('work'), arts = [...document.querySelectorAll('article.proj')];
+  const names = arts.map(a => (a.querySelector('.n .en') || a.querySelector('.n')).textContent.trim().toUpperCase());
+  let pend = false;
+  const upd = () => { pend = false; const wb = work.getBoundingClientRect(); const inside = wb.top < innerHeight * .5 && wb.bottom > innerHeight * .5; hud.classList.toggle('on', inside); if (!inside) return;
+    let i = 0; arts.forEach((a, k) => { if (a.getBoundingClientRect().top < innerHeight * .5) i = k; });
+    hc.textContent = 'SC ' + String(i + 1).padStart(2, '0') + ' / ' + String(arts.length).padStart(2, '0'); hn.textContent = '— ' + names[i];
+    ht.textContent = tc(Math.max(0, -wb.top) / 40); };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(upd) } }, {passive: true}); }
 const B = document.getElementById('burg');
 B.addEventListener('click', () => document.body.classList.toggle('menu-open'));
 document.querySelectorAll('#sheet a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
