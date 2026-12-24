@@ -45,7 +45,7 @@ h2{font-size:clamp(36px,6vw,72px);letter-spacing:-.03em}
 html[lang=ar] h2{letter-spacing:0;line-height:1.2}
 .band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
-.sub{color:var(--mute);margin:12px 0 0;font-size:17px;max-width:60ch}
+.sub{color:var(--mute);margin:12px 0 0;font-size:17px;max-width:60ch}.loc-t .sub{margin-top:20px}
 
 nav{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.85);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
@@ -251,7 +251,7 @@ html[lang=ar] .mq span{letter-spacing:0}
 .mq i{font-style:normal;color:var(--red);font-size:clamp(22px,3vw,40px);align-self:center}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes mqr{to{transform:translateX(50%)}}
-.proj{counter-increment:proj;content-visibility:auto;contain-intrinsic-size:auto 1100px}
+.proj{counter-increment:proj}
 
 .svc div{transition:background .3s}
 .svc div:hover{background:#151515}
@@ -346,6 +346,13 @@ html[lang=ar] .step h3{letter-spacing:0}
 @keyframes drift{from{transform:scale(1.12) translate(-2%,-1%)}to{transform:scale(1.25) translate(2%,-3%) rotate(2deg)}}
 .hero,.band,.marquee,main{position:relative}
 /* project tiles + pills */
+.g.j{display:flex;flex-direction:column;gap:10px}
+.g.j>*{border-radius:0;overflow:visible;background:none;contain:none}.g.j>*::after{content:none}
+.jr{display:flex;gap:10px;justify-content:center}
+.jr>*{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;border-radius:6px;overflow:hidden;background:#161616;position:relative;contain:paint}
+.jr.narrow{max-width:900px;margin:0 auto;width:100%}.jr.narrow2{max-width:720px;margin:0 auto;width:100%}
+@media(max-width:700px){.jr.q{flex-wrap:wrap}.jr.q>*{flex:0 0 calc(50% - 5px)}.jr.mw{flex-wrap:wrap}.jr.mw>.full{flex:0 0 100%;order:-1}}
+.jr>*::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none;z-index:2}
 .g>*::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none;z-index:2}
 .ph .meta span{background:none;border-color:#333;border-radius:4px;color:#bdbdbd;font:500 12px var(--mono);letter-spacing:.02em}
 .tag{z-index:3;direction:ltr;border-radius:4px;font:500 11px var(--mono);border:1px solid rgba(255,255,255,.18)}
@@ -459,17 +466,23 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer v"><video data-poster="vid/divan-v2.webp" muted loop playsinline preload="none"><source src="vid/divan-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v2.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A001_C014 · DIVAN</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <div class="g">
-        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-11.webp" srcset="img/divan-11-s.webp 720w, img/divan-11.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan gold logo"></button>
-        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-12.webp" srcset="img/divan-12-s.webp 720w, img/divan-12.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan pack on stone"></button>
-        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/divan-7.webp" srcset="img/divan-7-s.webp 720w, img/divan-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee roaster"></button>
-        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-4.webp" srcset="img/divan-4-s.webp 720w, img/divan-4.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee pouring"></button>
-        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/divan-1.webp" srcset="img/divan-1-s.webp 720w, img/divan-1.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Barista holding Divan"></button>
-        <div class="c4 pt"><video data-poster="vid/divan-v1.webp" muted loop playsinline preload="none"><source src="vid/divan-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v1.mp4" type="video/mp4"></video></div>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-5.webp" srcset="img/divan-5.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Man opening Divan pack"></button>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-8.webp" srcset="img/divan-8-s.webp 720w, img/divan-8.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on green armchair"></button>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/divan-2.webp" srcset="img/divan-2-s.webp 720w, img/divan-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on velvet stool"></button>
-        <div class="c3 pt"><video data-poster="vid/divan-v3.webp" muted loop playsinline preload="none"><source src="vid/divan-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v3.mp4" type="video/mp4"></video></div>
+      <div class="g j">
+        <div class="jr q">
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-11.webp" srcset="img/divan-11-s.webp 720w, img/divan-11.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan gold logo"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-12.webp" srcset="img/divan-12-s.webp 720w, img/divan-12.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Divan pack on stone"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-7.webp" srcset="img/divan-7-s.webp 720w, img/divan-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee roaster"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-4.webp" srcset="img/divan-4-s.webp 720w, img/divan-4.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Coffee pouring"></button>
+        </div>
+        <div class="jr">
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-1.webp" srcset="img/divan-1-s.webp 720w, img/divan-1.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Barista holding Divan"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-8.webp" srcset="img/divan-8-s.webp 720w, img/divan-8.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on green armchair"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/divan-2.webp" srcset="img/divan-2-s.webp 720w, img/divan-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Pack on velvet stool"></button>
+        </div>
+        <div class="jr narrow">
+          <div class="" style="--r:0.5625"><video data-poster="vid/divan-v1.webp" muted loop playsinline preload="none"><source src="vid/divan-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v1.mp4" type="video/mp4"></video></div>
+          <button class="" style="--r:0.5625"><img loading="lazy" decoding="async" src="img/divan-5.webp" srcset="img/divan-5.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Man opening Divan pack"></button>
+          <div class="" style="--r:0.5625"><video data-poster="vid/divan-v3.webp" muted loop playsinline preload="none"><source src="vid/divan-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/divan-v3.mp4" type="video/mp4"></video></div>
+        </div>
       </div>
     </article>
 
@@ -485,13 +498,17 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer h"><video data-poster="vid/azaz-v3.webp" muted loop playsinline preload="none"><source src="vid/azaz-v3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v3.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A002_C003 · AZAZ</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <div class="g">
-        <div class="c4 tall m4"><video data-poster="vid/azaz-v1.webp" muted loop playsinline preload="none"><source src="vid/azaz-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v1.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall m4"><video data-poster="vid/azaz-v2.webp" muted loop playsinline preload="none"><source src="vid/azaz-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v2.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall m4"><video data-poster="vid/azaz-v4.webp" muted loop playsinline preload="none"><source src="vid/azaz-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v4.mp4" type="video/mp4"></video></div>
-        <button class="c4 sq white m4"><img loading="lazy" decoding="async" src="img/azaz-1.webp" srcset="img/azaz-1-s.webp 720w, img/azaz-1.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Embroidered velvet bag"></button>
-        <button class="c4 sq white m4"><img loading="lazy" decoding="async" src="img/azaz-2.webp" srcset="img/azaz-2-s.webp 720w, img/azaz-2.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Camel bag"></button>
-        <button class="c4 sq white m4"><img loading="lazy" decoding="async" src="img/azaz-5.webp" srcset="img/azaz-5.webp 480w" sizes="(max-width:700px) 50vw, 410px" alt="Thermos set"></button>
+      <div class="g j">
+        <div class="jr mw">
+          <div class="" style="--r:0.5625"><video data-poster="vid/azaz-v1.webp" muted loop playsinline preload="none"><source src="vid/azaz-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v1.mp4" type="video/mp4"></video></div>
+          <div class="full" style="--r:1.778"><video data-poster="vid/azaz-v4.webp" muted loop playsinline preload="none"><source src="vid/azaz-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v4.mp4" type="video/mp4"></video></div>
+          <div class="" style="--r:0.5625"><video data-poster="vid/azaz-v2.webp" muted loop playsinline preload="none"><source src="vid/azaz-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/azaz-v2.mp4" type="video/mp4"></video></div>
+        </div>
+        <div class="jr mw">
+          <button class="white" style="--r:1.5"><img loading="lazy" decoding="async" src="img/azaz-1.webp" srcset="img/azaz-1-s.webp 720w, img/azaz-1.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Embroidered velvet bag"></button>
+          <button class="white" style="--r:1.5"><img loading="lazy" decoding="async" src="img/azaz-2.webp" srcset="img/azaz-2-s.webp 720w, img/azaz-2.webp 1248w" sizes="(max-width:700px) 50vw, 410px" alt="Camel bag"></button>
+          <button class="white full" style="--r:1.34"><img loading="lazy" decoding="async" src="img/azaz-5.webp" srcset="img/azaz-5.webp 480w" sizes="(max-width:700px) 50vw, 410px" alt="Thermos set"></button>
+        </div>
       </div>
     </article>
 
@@ -507,14 +524,20 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer h"><video data-poster="vid/bb-v4.webp" muted loop playsinline preload="none"><source src="vid/bb-v4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v4.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A003_C021 · BAHBOURY</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <div class="g">
-        <button class="c5 r2"><img loading="lazy" decoding="async" src="img/bb-1.webp" srcset="img/bb-1-s.webp 720w, img/bb-1.webp 1046w" sizes="(max-width:700px) 50vw, 620px" alt="Times Square style billboard"></button>
-        <div class="c7 ls"><video data-poster="vid/bb-v1.webp" muted loop playsinline preload="none"><source src="vid/bb-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v1.mp4" type="video/mp4"></video></div>
-        <button class="c4 sq"><img loading="lazy" decoding="async" src="img/bb-2.webp" srcset="img/bb-2-s.webp 720w, img/bb-2.webp 1400w" sizes="(max-width:700px) 50vw, 410px" alt="Burger box"></button>
-        <div class="c3 sq"><video data-poster="vid/bb-v2.webp" muted loop playsinline preload="none"><source src="vid/bb-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v2.mp4" type="video/mp4"></video></div>
-        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-4.webp" srcset="img/bb-4.webp 302w" sizes="(max-width:700px) 50vw, 410px" alt="Hand on burger"></button>
-        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-3.webp" srcset="img/bb-3.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Box and fries"></button>
-        <button class="c4 pt"><img loading="lazy" decoding="async" src="img/bb-7.webp" srcset="img/bb-7-s.webp 720w, img/bb-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Burger on dark"></button>
+      <div class="g j">
+        <div class="jr">
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/bb-1.webp" srcset="img/bb-1-s.webp 720w, img/bb-1.webp 1046w" sizes="(max-width:700px) 50vw, 620px" alt="Times Square style billboard"></button>
+          <div class="" style="--r:1.778"><video data-poster="vid/bb-v1.webp" muted loop playsinline preload="none"><source src="vid/bb-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v1.mp4" type="video/mp4"></video></div>
+        </div>
+        <div class="jr">
+          <button class="" style="--r:1.34"><img loading="lazy" decoding="async" src="img/bb-2.webp" srcset="img/bb-2-s.webp 720w, img/bb-2.webp 1400w" sizes="(max-width:700px) 50vw, 410px" alt="Burger box"></button>
+          <div class="" style="--r:1.778"><video data-poster="vid/bb-v2.webp" muted loop playsinline preload="none"><source src="vid/bb-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/bb-v2.mp4" type="video/mp4"></video></div>
+        </div>
+        <div class="jr">
+          <button class="" style="--r:0.82"><img loading="lazy" decoding="async" src="img/bb-4.webp" srcset="img/bb-4.webp 302w" sizes="(max-width:700px) 50vw, 410px" alt="Hand on burger"></button>
+          <button class="" style="--r:0.5625"><img loading="lazy" decoding="async" src="img/bb-3.webp" srcset="img/bb-3.webp 782w" sizes="(max-width:700px) 50vw, 410px" alt="Box and fries"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/bb-7.webp" srcset="img/bb-7-s.webp 720w, img/bb-7.webp 1046w" sizes="(max-width:700px) 50vw, 410px" alt="Burger on dark"></button>
+        </div>
       </div>
     </article>
 
@@ -530,11 +553,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer h"><img loading="lazy" decoding="async" src="img/ct-cover.webp" srcset="img/ct-cover-s.webp 720w, img/ct-cover.webp 1400w" sizes="(max-width:860px) 100vw, 720px" alt="Coffee Talks stadium cover"><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A004_STILL · COFFEETALKS</span><span class="tc">STILL</span></figure>
       </div>
-      <div class="g">
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-1.webp" srcset="img/ct-1-s.webp 720w, img/ct-1.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: stadium"></button>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-2.webp" srcset="img/ct-2-s.webp 720w, img/ct-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: shirt"></button>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-5.webp" srcset="img/ct-5-s.webp 720w, img/ct-5.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: whistle"></button>
-        <button class="c3 pt"><img loading="lazy" decoding="async" src="img/ct-7.webp" srcset="img/ct-7-s.webp 720w, img/ct-7.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: scoreboard"></button>
+      <div class="g j">
+        <div class="jr q">
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/ct-1.webp" srcset="img/ct-1-s.webp 720w, img/ct-1.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: stadium"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/ct-2.webp" srcset="img/ct-2-s.webp 720w, img/ct-2.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: shirt"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/ct-5.webp" srcset="img/ct-5-s.webp 720w, img/ct-5.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: whistle"></button>
+          <button class="" style="--r:0.75"><img loading="lazy" decoding="async" src="img/ct-7.webp" srcset="img/ct-7-s.webp 720w, img/ct-7.webp 1046w" sizes="(max-width:700px) 50vw, 310px" alt="Card: scoreboard"></button>
+        </div>
       </div>
       <h3 class="subh"><span class="en">About the show</span><span class="ar">عن البرنامج</span></h3>
       <div class="ctabout">
@@ -577,9 +602,11 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer v"><video data-poster="vid/tas-v1.webp" muted loop playsinline preload="none"><source src="vid/tas-v1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v1.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A005_C007 · TASABIH</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <div class="g">
-        <div class="c6 pt"><video data-poster="vid/tas-v2.webp" muted loop playsinline preload="none"><source src="vid/tas-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v2.mp4" type="video/mp4"></video></div>
-        <button class="c6 pt"><img loading="lazy" decoding="async" src="img/tas-1.webp" srcset="img/tas-1.webp 678w" sizes="(max-width:700px) 50vw, 410px" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
+      <div class="g j">
+        <div class="jr narrow2">
+          <div class="" style="--r:0.5625"><video data-poster="vid/tas-v2.webp" muted loop playsinline preload="none"><source src="vid/tas-v2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/tas-v2.mp4" type="video/mp4"></video></div>
+          <button class="" style="--r:0.71"><img loading="lazy" decoding="async" src="img/tas-1.webp" srcset="img/tas-1.webp 678w" sizes="(max-width:700px) 50vw, 410px" alt="Tasabih poster" style="object-fit:contain;background:#fff"></button>
+        </div>
       </div>
     </article>
 
@@ -595,14 +622,20 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer h"><video data-poster="vid/hv-7.webp" muted loop playsinline preload="none"><source src="vid/hv-7.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-7.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A006_C013 · HANY</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <div class="g">
-        <div class="c4 tall m4"><video data-poster="vid/hv-2.webp" muted loop playsinline preload="none"><source src="vid/hv-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-2.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall m4"><video data-poster="vid/hv-4.webp" muted loop playsinline preload="none"><source src="vid/hv-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-4.mp4" type="video/mp4"></video></div>
-        <div class="c4 tall m4"><video data-poster="vid/hv-5.webp" muted loop playsinline preload="none"><source src="vid/hv-5.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-5.mp4" type="video/mp4"></video></div>
-        <div class="c6 ls"><video data-poster="vid/hv-1.webp" muted loop playsinline preload="none"><source src="vid/hv-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-1.mp4" type="video/mp4"></video></div>
-        <div class="c6 ls"><video data-poster="vid/hv-3.webp" muted loop playsinline preload="none"><source src="vid/hv-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-3.mp4" type="video/mp4"></video></div>
-        <div class="c6 ls"><video data-poster="vid/hv-8.webp" muted loop playsinline preload="none"><source src="vid/hv-8.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-8.mp4" type="video/mp4"></video></div>
-        <div class="c6 ls"><video data-poster="vid/hv-13.webp" muted loop playsinline preload="none"><source src="vid/hv-13.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-13.mp4" type="video/mp4"></video></div>
+      <div class="g j">
+        <div class="jr narrow">
+          <div class="" style="--r:0.5625"><video data-poster="vid/hv-2.webp" muted loop playsinline preload="none"><source src="vid/hv-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-2.mp4" type="video/mp4"></video></div>
+          <div class="" style="--r:0.5625"><video data-poster="vid/hv-4.webp" muted loop playsinline preload="none"><source src="vid/hv-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-4.mp4" type="video/mp4"></video></div>
+          <div class="" style="--r:0.5625"><video data-poster="vid/hv-5.webp" muted loop playsinline preload="none"><source src="vid/hv-5.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-5.mp4" type="video/mp4"></video></div>
+        </div>
+        <div class="jr">
+          <div class="" style="--r:1.77"><video data-poster="vid/hv-1.webp" muted loop playsinline preload="none"><source src="vid/hv-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-1.mp4" type="video/mp4"></video></div>
+          <div class="" style="--r:1.77"><video data-poster="vid/hv-3.webp" muted loop playsinline preload="none"><source src="vid/hv-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-3.mp4" type="video/mp4"></video></div>
+        </div>
+        <div class="jr">
+          <div class="" style="--r:1.77"><video data-poster="vid/hv-8.webp" muted loop playsinline preload="none"><source src="vid/hv-8.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-8.mp4" type="video/mp4"></video></div>
+          <div class="" style="--r:1.77"><video data-poster="vid/hv-13.webp" muted loop playsinline preload="none"><source src="vid/hv-13.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/hv-13.mp4" type="video/mp4"></video></div>
+        </div>
       </div>
     </article>
 
@@ -618,10 +651,12 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer v"><video data-poster="vid/md-1.webp" muted loop playsinline preload="none"><source src="vid/md-1.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-1.mp4" type="video/mp4"></video><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A007_C001 · MAHMOUD</span><span class="tc">00:00:00:00</span></figure>
       </div>
-      <div class="g">
-        <a class="c4 tall m4" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DZ_EsRPMFSD/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-2.webp" muted loop playsinline preload="none"><source src="vid/md-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-2.mp4" type="video/mp4"></video></a>
-        <a class="c4 tall m4" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DfXjlU6xbx6/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-3.webp" muted loop playsinline preload="none"><source src="vid/md-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-3.mp4" type="video/mp4"></video></a>
-        <a class="c4 tall m4" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DeXQeXFRmnd/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-4.webp" muted loop playsinline preload="none"><source src="vid/md-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-4.mp4" type="video/mp4"></video></a>
+      <div class="g j">
+        <div class="jr narrow">
+          <a class="" style="--r:0.5625" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DZ_EsRPMFSD/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-2.webp" muted loop playsinline preload="none"><source src="vid/md-2.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-2.mp4" type="video/mp4"></video></a>
+          <a class="" style="--r:0.5625" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DfXjlU6xbx6/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-3.webp" muted loop playsinline preload="none"><source src="vid/md-3.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-3.mp4" type="video/mp4"></video></a>
+          <a class="" style="--r:0.5625" href="https://www.instagram.com/mahmoudnoureldindesign/reel/DeXQeXFRmnd/" target="_blank" rel="noopener" aria-label="Open reel on Instagram"><video data-poster="vid/md-4.webp" muted loop playsinline preload="none"><source src="vid/md-4.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="vid/md-4.mp4" type="video/mp4"></video></a>
+        </div>
       </div>
     </article>
   </div>
@@ -743,6 +778,9 @@ document.querySelectorAll('h2, .scene, .svc > div, .g > *, .stat, .cl a, .rpanel
 });
 const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target) } }), {rootMargin: '0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : rio.observe(el));
+// safety net: a fast fling can skip an element between two frames, so anything already above the bottom of the screen gets shown
+{ let pend = false; const sweep = () => { pend = false; const lim = innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < lim) { el.classList.add('in'); rio.unobserve(el) } }) };
+  addEventListener('scroll', () => { if (!pend) { pend = true; setTimeout(sweep, 120) } }, {passive: true}); setTimeout(sweep, 400); }
 // each step lights up once it passes the middle of the screen, and dims again if you scroll back above it
 const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), {rootMargin: '0px 0px -45% 0px'});
 document.querySelectorAll('.step').forEach(s => sio.observe(s));
@@ -863,7 +901,7 @@ document.querySelectorAll('.viewer video').forEach(v => { const o = v.parentElem
 { const hud = document.getElementById('hud'), hc = document.getElementById('hudc'), hn = document.getElementById('hudn'), ht = document.getElementById('hudt'), work = document.getElementById('work'), arts = [...document.querySelectorAll('article.proj')];
   const names = arts.map(a => (a.querySelector('.n .en') || a.querySelector('.n')).textContent.trim().toUpperCase());
   let pend = false;
-  const upd = () => { pend = false; const wb = work.getBoundingClientRect(); const inside = wb.top < innerHeight * .5 && wb.bottom > innerHeight * .5; hud.classList.toggle('on', inside); if (!inside) return;
+  const upd = () => { pend = false; const wb = work.getBoundingClientRect(); const inside = wb.top < innerHeight * .5 && wb.bottom > innerHeight * .5; hud.classList.toggle('on', inside); clearTimeout(hud._t); if (!inside) return; hud._t = setTimeout(() => hud.classList.remove('on'), 1500);
     let i = 0; arts.forEach((a, k) => { if (a.getBoundingClientRect().top < innerHeight * .5) i = k; });
     hc.textContent = 'SC ' + String(i + 1).padStart(2, '0') + ' / ' + String(arts.length).padStart(2, '0'); hn.textContent = '— ' + names[i];
     ht.textContent = tc(Math.max(0, -wb.top) / 40); };
