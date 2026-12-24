@@ -128,28 +128,39 @@ html[lang=ar] .ph .n{line-height:1.15;letter-spacing:0}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 .r2{grid-row:span 2}
 .ct-cov{aspect-ratio:2/1}
-/* Coffee Talks card deck: dealt face down, tap to flip */
-.deck{background:radial-gradient(90% 80% at 50% 40%,#8a2a3a,#5c1622 75%);border-radius:6px;padding:clamp(14px,2.5vw,28px);overflow:hidden}
-.dbar{display:flex;align-items:center;gap:14px;color:#f1e2cd;font-size:14px;margin-bottom:clamp(14px,2vw,22px)}
-.dcount{margin-inline-start:auto;font:500 13px var(--mono);color:#E0AD5E;direction:ltr}
-.dbtn{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;background:#E0AD5E;color:#3a0d15;font-weight:700;font-size:14px}.dbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.dtable{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);perspective:1400px}
-.card{all:unset;display:block;aspect-ratio:3/4;cursor:pointer;position:relative;transform:rotate(var(--rot,0deg));transition:transform .3s;-webkit-tap-highlight-color:transparent}
-.card:hover{transform:rotate(0) translateY(-6px)}
-.card:focus-visible{outline:3px solid #E0AD5E;outline-offset:4px;border-radius:10px}
-.in3{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
-.card.up .in3{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 16px rgba(0,0,0,.35);background:#f1e2cd}
+/* Coffee Talks card quiz: a question card flips in, three face-down answer cards, pick one */
+.quiz{position:relative;background:radial-gradient(90% 80% at 50% 40%,#8a2a3a,#5c1622 75%);border-radius:6px;padding:clamp(16px,3vw,36px);overflow:hidden;color:#f1e2cd}
+.qbar{display:flex;align-items:center;gap:14px;font-size:14px;margin-bottom:clamp(14px,2vw,24px)}
+.qscore{margin-inline-start:auto;font:600 15px var(--mono);color:#E0AD5E;direction:ltr}
+.qscore.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.5)}}
+.qtable{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center;perspective:1400px}
+.qcard{position:relative;aspect-ratio:3/4;width:100%}
+.in3{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.up>.in3{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 24px rgba(0,0,0,.4);background:#f1e2cd}
 .face img{width:100%;height:100%;object-fit:cover;display:block}
 .front{transform:rotateY(180deg)}
-.back{outline:3px solid #f1e2cd;outline-offset:-6px}
-.cn{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;background:linear-gradient(transparent,rgba(60,10,20,.85));color:#fff;font-size:13px;text-align:center}
-html[lang=ar] .cn{font-family:Cairo,sans-serif}
-.js .deck .card{opacity:0;translate:0 -40px}
-.deck.dealt .card{opacity:1;translate:0 0;transition:opacity .35s calc(var(--i)*70ms),translate .45s cubic-bezier(.2,1.3,.4,1) calc(var(--i)*70ms),transform .3s}
-@media(max-width:860px){.dtable{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){.dtable{grid-template-columns:repeat(3,minmax(0,1fr))}.dbar{flex-wrap:wrap}.dbar>span:first-child{flex-basis:100%}.dcount{margin-inline-start:0}}
-@media(prefers-reduced-motion:reduce){.in3,.card{transition:none}.js .deck .card{opacity:1;translate:none}}
+.back{outline:3px solid #f1e2cd;outline-offset:-7px}
+.qtext{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 16px 16px;background:linear-gradient(transparent,#5c1622 55%);color:#fff;font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.4;text-align:center}
+html[lang=ar] .qtext,html[lang=ar] .acard b{font-family:Cairo,sans-serif}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);min-height:10px}
+.acard{all:unset;position:relative;display:block;aspect-ratio:3/4;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:rotate(var(--rot,0deg));opacity:0;translate:0 -50px;transition:opacity .3s calc(var(--i)*110ms),translate .5s cubic-bezier(.2,1.3,.4,1) calc(var(--i)*110ms),transform .25s}
+.answers.dealt .acard{opacity:1;translate:0 0}
+.answers.dealt .acard:not(.up):hover{transform:rotate(0) translateY(-8px)}
+.acard:focus-visible{outline:3px solid #E0AD5E;outline-offset:4px;border-radius:12px}
+.acard .front{display:grid;place-items:center;background:linear-gradient(160deg,#fbf1e2,#efdcc0);border:3px solid #7E2232;padding:10px;text-align:center}
+.acard .front b{color:#7E2232;font-size:clamp(16px,1.9vw,26px);line-height:1.2}
+.acard.ok .front{border-color:#E0AD5E;box-shadow:0 0 0 4px #E0AD5E,0 0 34px rgba(224,173,94,.8)}
+.acard.no .front{background:linear-gradient(160deg,#e9d7d7,#d9c0c0);opacity:.85}
+.acard.shake{animation:shake .45s}@keyframes shake{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}
+.answers.dealt .acard.dim{opacity:.5}
+.qmsg{min-height:1.6em;margin:18px 0 12px;font-weight:700;font-size:18px;color:#fff}
+.dbtn{all:unset;cursor:pointer;padding:10px 22px;border-radius:999px;background:#E0AD5E;color:#3a0d15;font-weight:700;font-size:15px;transition:transform .2s}.dbtn:hover{transform:translateY(-2px)}.dbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dbtn[hidden]{display:none}
+.cf{position:absolute;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:5;animation:cf 1.1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(max-width:700px){.qtable{grid-template-columns:1fr}.qcard{width:min(68%,260px);margin:0 auto}.qmsg{text-align:center}.qside{text-align:center}}
+@media(prefers-reduced-motion:reduce){.in3,.acard{transition:none}.acard{opacity:1;translate:none}.cf{display:none}}
 /* Coffee Talks: about, talking stage, editing map */
 .ctabout{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
 .lede{font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:#e9e9e9;margin:0}
@@ -575,22 +586,16 @@ footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
           </div>
       <figure class="viewer h"><img loading="lazy" decoding="async" src="img/ct-cover.webp" srcset="img/ct-cover-s.webp 720w, img/ct-cover.webp 1400w" sizes="(max-width:860px) 100vw, 720px" alt="Coffee Talks stadium cover"><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i><span class="vlab">A004_STILL · COFFEETALKS</span><span class="tc">STILL</span></figure>
       </div>
-      <h3 class="subh"><span class="en">The card game</span><span class="ar">كروت اللعبة</span></h3>
-      <div class="deck" id="deck">
-        <div class="dbar"><span><span class="en">Tap a card to flip it</span><span class="ar">دوس على أي كارت يتقلب</span></span><span class="dcount" id="dcount">0 / 12</span><button type="button" class="dbtn" id="dshuf"><span class="en">Shuffle</span><span class="ar">فنّط</span></button></div>
-        <div class="dtable" id="dtable">
-          <button class="card" type="button" aria-label="Trophy" style="--i:0"><span class="in3"><span class="face back"><img src="img/deck-back1.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-01.webp" alt="Trophy card" loading="lazy" decoding="async"><b class="cn"><span class="en">Trophy</span><span class="ar">الكاس</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Scoreboard" style="--i:1"><span class="in3"><span class="face back"><img src="img/deck-back2.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-02.webp" alt="Scoreboard card" loading="lazy" decoding="async"><b class="cn"><span class="en">Scoreboard</span><span class="ar">لوحة النتيجة</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Golden ball" style="--i:2"><span class="in3"><span class="face back"><img src="img/deck-back1.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-03.webp" alt="Golden ball card" loading="lazy" decoding="async"><b class="cn"><span class="en">Golden ball</span><span class="ar">الكورة الدهب</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Whistle" style="--i:3"><span class="in3"><span class="face back"><img src="img/deck-back2.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-04.webp" alt="Whistle card" loading="lazy" decoding="async"><b class="cn"><span class="en">Whistle</span><span class="ar">الصفارة</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Stadium key" style="--i:4"><span class="in3"><span class="face back"><img src="img/deck-back1.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-05.webp" alt="Stadium key card" loading="lazy" decoding="async"><b class="cn"><span class="en">Stadium key</span><span class="ar">مفتاح الملعب</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Coffee pot" style="--i:5"><span class="in3"><span class="face back"><img src="img/deck-back2.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-06.webp" alt="Coffee pot card" loading="lazy" decoding="async"><b class="cn"><span class="en">Coffee pot</span><span class="ar">الكنكة</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Headphones" style="--i:6"><span class="in3"><span class="face back"><img src="img/deck-back1.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-07.webp" alt="Headphones card" loading="lazy" decoding="async"><b class="cn"><span class="en">Headphones</span><span class="ar">السماعات</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Number 10" style="--i:7"><span class="in3"><span class="face back"><img src="img/deck-back2.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-08.webp" alt="Number 10 card" loading="lazy" decoding="async"><b class="cn"><span class="en">Number 10</span><span class="ar">رقم 10</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Megaphone" style="--i:8"><span class="in3"><span class="face back"><img src="img/deck-back1.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-09.webp" alt="Megaphone card" loading="lazy" decoding="async"><b class="cn"><span class="en">Megaphone</span><span class="ar">الميكروفون</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Stopwatch" style="--i:9"><span class="in3"><span class="face back"><img src="img/deck-back2.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-10.webp" alt="Stopwatch card" loading="lazy" decoding="async"><b class="cn"><span class="en">Stopwatch</span><span class="ar">الساعة</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Boot" style="--i:10"><span class="in3"><span class="face back"><img src="img/deck-back1.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-11.webp" alt="Boot card" loading="lazy" decoding="async"><b class="cn"><span class="en">Boot</span><span class="ar">الجزمة</span></b></span></span></button>
-          <button class="card" type="button" aria-label="Floodlight" style="--i:11"><span class="in3"><span class="face back"><img src="img/deck-back2.webp" alt="" loading="lazy" decoding="async"></span><span class="face front"><img src="img/deck-12.webp" alt="Floodlight card" loading="lazy" decoding="async"><b class="cn"><span class="en">Floodlight</span><span class="ar">الكشاف</span></b></span></span></button>
+      <h3 class="subh"><span class="en">Play: the card quiz</span><span class="ar">العب: كروت الأسئلة</span></h3>
+      <div class="quiz" id="quiz">
+        <div class="qbar"><span id="qstep"><span class="en">6 football questions</span><span class="ar">6 أسئلة كورة</span></span><span class="qscore" id="qscore">⚽ 0</span></div>
+        <div class="qtable">
+          <div class="qcard" id="qcard"><div class="in3"><div class="face back"><img src="img/deck-back1.webp" alt="" decoding="async" loading="lazy"></div><div class="face front"><img id="qimg" src="img/deck-01.webp" alt="" decoding="async" loading="lazy"><p class="qtext" id="qtext"></p></div></div></div>
+          <div class="qside">
+            <div class="answers" id="answers"></div>
+            <div class="qmsg" id="qmsg" aria-live="polite"></div>
+            <button type="button" class="dbtn" id="qgo"><span class="en">Play</span><span class="ar">يلا نلعب</span></button>
+          </div>
         </div>
       </div>
       <h3 class="subh"><span class="en">About the show</span><span class="ar">عن البرنامج</span></h3>
@@ -938,15 +943,40 @@ document.querySelectorAll('.viewer video').forEach(v => { const o = v.parentElem
     hc.textContent = 'SC ' + String(i + 1).padStart(2, '0') + ' / ' + String(arts.length).padStart(2, '0'); hn.textContent = '— ' + names[i];
     ht.textContent = tc(Math.max(0, -wb.top) / 40); };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(upd) } }, {passive: true}); }
-// card deck: deal when it scrolls in, tap to flip, shuffle to turn all back and reorder
-{ const deck = document.getElementById('deck'), tb = document.getElementById('dtable'), cnt = document.getElementById('dcount'), cs = [...tb.children];
-  const tilt = () => cs.forEach(c => c.style.setProperty('--rot', (Math.random() * 6 - 3).toFixed(1) + 'deg'));
-  const count = () => { cnt.textContent = tb.querySelectorAll('.card.up').length + ' / ' + cs.length };
-  tilt(); cs.forEach(c => c.addEventListener('click', () => { c.classList.toggle('up'); count() }));
-  document.getElementById('dshuf').addEventListener('click', () => { cs.forEach(c => c.classList.remove('up')); count();
-    setTimeout(() => { deck.classList.remove('dealt'); for (let i = cs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cs[i], cs[j]] = [cs[j], cs[i]] } cs.forEach((c, i) => { c.style.setProperty('--i', i); tb.appendChild(c) }); tilt(); void tb.offsetWidth; deck.classList.add('dealt') }, 450) });
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { deck.classList.add('dealt'); o.disconnect() } }), {threshold: .15}).observe(deck);
-  addEventListener('scroll', function f() { if (deck.getBoundingClientRect().top < innerHeight) { deck.classList.add('dealt'); removeEventListener('scroll', f) } }, {passive: true}); }
+// Coffee Talks card quiz
+{ const Q = [
+    ['01', 'Who won the 2022 World Cup?', 'مين كسب كاس العالم 2022؟', [['Argentina','الأرجنتين'], ['France','فرنسا'], ['Brazil','البرازيل']]],
+    ['03', 'How many Africa Cup titles has Egypt won?', 'مصر كسبت كاس أمم أفريقيا كام مرة؟', [['7','7'], ['5','5'], ['4','4']]],
+    ['08', 'What number does Mohamed Salah wear at Liverpool?', 'محمد صلاح لابس رقم كام في ليفربول؟', [['11','11'], ['10','10'], ['7','7']]],
+    ['04', 'How many players does each team have on the pitch?', 'كل فريق بيلعب بكام لاعب في الملعب؟', [['11','11'], ['10','10'], ['12','12']]],
+    ['05', 'Which club did CAF name Africa\'s Club of the Century?', 'أنهي نادي الكاف اختاره نادي القرن في أفريقيا؟', [['Al Ahly','الأهلي'], ['Zamalek','الزمالك'], ['Espérance','الترجي']]],
+    ['02', 'Egypt\'s first World Cup was in…', 'أول كاس عالم لعبته مصر كان سنة…', [['1934','1934'], ['1990','1990'], ['2018','2018']]]
+  ];
+  const ar = () => document.documentElement.lang === 'ar', T = (en, a) => ar() ? a : en;
+  const $ = id => document.getElementById(id), quiz = $('quiz'), qc = $('qcard'), ans = $('answers'), msg = $('qmsg'), go = $('qgo'), sc = $('qscore'), st = $('qstep');
+  let n = -1, score = 0, busy = false, order = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+  const burst = el => { const q = quiz.getBoundingClientRect(), b = el.getBoundingClientRect(), cx = b.left - q.left + b.width / 2, cy = b.top - q.top + b.height / 3;
+    for (let i = 0; i < 26; i++) { const p = document.createElement('i'); p.className = 'cf'; p.style.left = cx + 'px'; p.style.top = cy + 'px'; p.style.background = ['#E0AD5E', '#fff', '#f1e2cd', '#e0312b'][i % 4];
+      const a = Math.random() * Math.PI * 2, r = 70 + Math.random() * 120; p.style.setProperty('--x', Math.cos(a) * r + 'px'); p.style.setProperty('--y', Math.sin(a) * r - 40 + 'px'); p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      quiz.appendChild(p); setTimeout(() => p.remove(), 1200) } };
+  const show = () => { const q = Q[order[n]]; st.textContent = T('Question ', 'سؤال ') + (n + 1) + ' / ' + Q.length; $('qimg').src = 'img/deck-' + q[0] + '.webp'; $('qtext').textContent = T(q[1], q[2]);
+    msg.textContent = ''; go.hidden = true; qc.classList.remove('up'); ans.classList.remove('dealt'); ans.innerHTML = '';
+    const opts = shuffle(q[3].map((o, i) => [o, i === 0]));
+    opts.forEach(([o, ok], i) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'acard'; c.style.setProperty('--i', i); c.style.setProperty('--rot', (Math.random() * 6 - 3).toFixed(1) + 'deg'); c._ok = ok;
+      c.innerHTML = '<span class="in3"><span class="face back"><img src="img/deck-back' + (i % 2 + 1) + '.webp" alt=""></span><span class="face front"><b></b></span></span>'; c.querySelector('b').textContent = T(o[0], o[1]); c.setAttribute('aria-label', T(o[0], o[1]));
+      c.addEventListener('click', () => pick(c)); ans.appendChild(c) });
+    setTimeout(() => qc.classList.add('up'), 250); setTimeout(() => { ans.classList.add('dealt'); busy = false }, 650); };
+  const pick = c => { if (busy || !ans.classList.contains('dealt')) return; busy = true; const all = [...ans.children]; c.classList.add('up');
+    setTimeout(() => { if (c._ok) { c.classList.add('ok'); score++; sc.textContent = '⚽ ' + score; sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop'); burst(c); msg.textContent = T('Goal! ⚽', 'جووون! ⚽') }
+      else { c.classList.add('no', 'shake'); const r = all.find(x => x._ok); setTimeout(() => r.classList.add('up', 'ok'), 350); msg.textContent = T('Off target…', 'برا الشبكة…') }
+      setTimeout(() => all.filter(x => x !== c && !x._ok).forEach(x => x.classList.add('up', 'dim')), 650);
+      go.hidden = false; go.textContent = n + 1 < Q.length ? T('Next question', 'السؤال اللي بعده') : T('See result', 'شوف النتيجة'); go.focus({preventScroll: true}) }, 450); };
+  const end = () => { qc.classList.remove('up'); ans.classList.remove('dealt'); setTimeout(() => { ans.innerHTML = '' }, 400);
+    st.textContent = T('Full time', 'صفارة النهاية'); msg.textContent = T('You scored ' + score + ' / ' + Q.length + (score === Q.length ? ' — legend!' : score >= 4 ? ' — nice game.' : ' — rematch?'), 'جبت ' + score + ' من ' + Q.length + (score === Q.length ? ' — أسطورة!' : score >= 4 ? ' — ماتش حلو.' : ' — نعيدها؟'));
+    if (score >= 4) burst(sc); go.textContent = T('Play again', 'العب تاني'); n = -1; };
+  go.addEventListener('click', () => { if (n === -1) { score = 0; sc.textContent = '⚽ 0'; order = shuffle(Q.map((_, i) => i)) } n++; if (n >= Q.length) end(); else show() });
+  $('qtext').textContent = T('Six questions. Pick a card for each one.', 'ست أسئلة. اختار كارت لكل سؤال.'); }
 const B = document.getElementById('burg');
 B.addEventListener('click', () => document.body.classList.toggle('menu-open'));
 document.querySelectorAll('#sheet a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
